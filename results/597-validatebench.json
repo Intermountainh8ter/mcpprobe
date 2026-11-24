@@ -1,0 +1,53 @@
+{
+  "mutations_per_class": 300,
+  "provenance": {
+    "command": "cargo run --locked -q -- validatebench --seed 7 --out results/597-validatebench.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: schemas and mutations generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-24T13:06:55Z",
+    "wall_s": 0.014300553
+  },
+  "rejection_rate_by_mutation": {
+    "extra_field": 1.0,
+    "missing_required": 1.0,
+    "oversize": 1.0,
+    "wrong_type": 1.0
+  },
+  "rejection_rate_by_validator": {
+    "accept_all": {
+      "extra_field": 0.0,
+      "missing_required": 0.0,
+      "oversize": 0.0,
+      "wrong_type": 0.0
+    },
+    "lax": {
+      "extra_field": 0.0,
+      "missing_required": 1.0,
+      "oversize": 0.0,
+      "wrong_type": 1.0
+    },
+    "reject_all": {
+      "extra_field": 1.0,
+      "missing_required": 1.0,
+      "oversize": 1.0,
+      "wrong_type": 1.0
+    },
+    "strict": {
+      "extra_field": 1.0,
+      "missing_required": 1.0,
+      "oversize": 1.0,
+      "wrong_type": 1.0
+    }
+  },
+  "schema_count": 3,
+  "seed": 7,
+  "valid_args_accepted": true
+}

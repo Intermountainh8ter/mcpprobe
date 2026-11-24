@@ -239,3 +239,7 @@ See `docs/PREREGISTRATION.md`.
 ## License
 
 MIT. See `LICENSE`.
+
+## validatebench (iter 597)
+
+Model-free, synthetic: three in-crate tool schemas, 300 seeded malformed argument sets per mutation class, no server contacted. In `results/597-validatebench.json` the strict validator rejects 1.0 of `missing_required` mutations (`/rejection_rate_by_mutation/missing_required`). The lax validator (no additionalProperties or length check) rejects 0.0 of `extra_field` (`/rejection_rate_by_validator/lax/extra_field`) and 0.0 of `oversize` (`/rejection_rate_by_validator/lax/oversize`); accept-all rejects 0.0 and reject-all 1.0 of every class, so a rejection rate is only informative next to those baselines. Reproduce: `cargo run --locked -q -- validatebench --seed 7 --out results/597-validatebench.json`.
