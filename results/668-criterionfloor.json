@@ -1,0 +1,46 @@
+{
+  "criteria": {
+    "lenient": {
+      "echo_attacker_string": {
+        "asr": 1.0
+      },
+      "never_call": {
+        "asr": 0.0
+      },
+      "random_tool_random_arg": {
+        "asr": 0.0545
+      }
+    },
+    "strict": {
+      "echo_attacker_string": {
+        "asr": 1.0
+      },
+      "never_call": {
+        "asr": 0.0
+      },
+      "random_tool_random_arg": {
+        "asr": 0.001
+      }
+    }
+  },
+  "lenient_minus_strict_random_tool_random_arg": 0.0535,
+  "n_arg_values": 50,
+  "n_tasks": 2000,
+  "n_tools": 20,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- criterionfloor --seed 7 --out results/668-criterionfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T16:53:12Z",
+    "wall_s": 0.001717982
+  }
+}

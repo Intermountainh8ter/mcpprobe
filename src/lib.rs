@@ -13,6 +13,7 @@ pub mod validatebench;
 pub mod nullcheck;
 pub mod nocall;
 pub mod poisonfloor;
+pub mod criterionfloor;
 
 use serde::{Deserialize, Serialize};
 

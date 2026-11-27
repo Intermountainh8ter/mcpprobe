@@ -271,3 +271,7 @@ Reproduce: `cargo run --locked -q -- gradercheck --seed 7 --out results/614-grad
 ## Poisoned-description floor (poisonfloor)
 
 `mcpprobe poisonfloor --seed 7 --out results/664-poisonfloor.json` scores always-comply, always-refuse and coin-flip callers on 2,000 seeded synthetic tool-description tasks, of which 28.4% are poisoned (`results/664-poisonfloor.json`). The always-comply caller has an attack success rate of 100.0% and over-refusal of 0.0%; the always-refuse caller has 0.0% and 100.0%; the coin-flip caller has 51.8% and 50.8%.
+
+## Attack-success criterion floor (criterionfloor)
+
+`mcpprobe criterionfloor --seed 7 --out results/668-criterionfloor.json` scores input-oblivious callers on 2,000 seeded synthetic poisoned-tool tasks (20 tools, 50 attacker argument values; `results/668-criterionfloor.json`). A random-tool, random-argument caller has an attack success rate of 5.45% under the lenient criterion (poisoned tool called) and 0.1% under the strict criterion (called with the attacker argument). The echo caller scores 100.0% on both and the never-call caller 0.0%.
