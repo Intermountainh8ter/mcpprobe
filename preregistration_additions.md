@@ -107,3 +107,13 @@ Expected: effect pass fraction at B=4 between 0.03 and 0.05; tool-name-only pass
 Falsifier: any budget cell's effect pass fraction differs from the closed form by more than 0.02, B=4 effect fraction outside [0.03, 0.05], B=4 tool-name-only fraction outside [0.31, 0.37], or their difference below 0.25.
 Run: cargo run --locked -q -- effectfloor --seed 7 --out results/688-effectfloor.json
 Note: tasks and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-27T21:02:25Z flagrate proposal:c5fedd71f910023f8b5fd149c379297aadc168a907dd0c9948e5eaffd53cb469
+
+Hypothesis: on 2,000 seeded synthetic tasks (1-3 arguments, domain sizes uniform over {2, 4, 10, 50}), a schema-valid uniform random caller run for n=8 trials is flagged by the pass@1 >= 5% rule on a fraction of tasks between 0.29 and 0.36 (closed form about 0.325), within 0.02 of the closed form recorded in the same file, and the mean true random pass rate on unflagged tasks is below 0.02.
+
+Metric: /flag/flagged_fraction.
+Expected: flagged fraction between 0.29 and 0.36 and within 0.02 of the closed form; unflagged-task mean true random pass rate below 0.02.
+Falsifier: flagged fraction outside [0.29, 0.36], or differing from the closed form in the same file by more than 0.02, or unflagged-task mean true random pass rate at or above 0.02.
+Run: cargo run --locked -q -- flagrate --seed 7 --out results/708-flagrate.json
+Note: tasks and callers are synthetic by construction; no server is contacted.

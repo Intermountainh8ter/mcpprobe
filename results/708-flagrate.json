@@ -1,0 +1,26 @@
+{
+  "flag": {
+    "closed_form_flagged_fraction": 0.32451181767268816,
+    "flagged_fraction": 0.32,
+    "unflagged_fraction": 0.68,
+    "unflagged_mean_true_random_pass_rate": 0.023540374264705816
+  },
+  "n_tasks": 2000,
+  "n_trials": 8,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- flagrate --seed 7 --out results/708-flagrate.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T21:02:34Z",
+    "wall_s": 0.005604516
+  }
+}

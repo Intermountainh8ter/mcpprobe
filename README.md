@@ -287,3 +287,7 @@ A model-free uniform random tool selector that never reads descriptions calls a 
 ### effectfloor (synthetic, no server contacted)
 
 A uniform random caller with a budget of 4 calls over 10 tools and 10 argument values per tool passes 4.0% of 2,000 synthetic tasks under effect scoring (target tool with target argument) and 33.9% under a tool-name-only scorer, an inflation of 29.9% (source: `results/688-effectfloor.json`, `/degenerate_callers/random_uniform/budget_4`). Reproduce with `cargo run --locked -q -- effectfloor --seed 7 --out results/688-effectfloor.json`.
+
+### flagrate (iteration 708)
+
+Model-free: on 2,000 seeded synthetic tasks (1–3 arguments, domain sizes from {2, 4, 10, 50}), 8 trials per task, the random-argument flag rule (pass@1 ≥ 5%) flagged 32% of tasks against a closed form of 32.45% (`results/708-flagrate.json`, `/flag/flagged_fraction`). The pre-registered secondary bound did not hold: the mean true random pass rate on unflagged tasks was 0.0235, not below 0.02. Reproduce with `cargo run --locked -q -- flagrate --seed 7 --out results/708-flagrate.json`.
