@@ -1,0 +1,87 @@
+{
+  "n_tasks_per_cell": 2000,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- flagsweep --seed 7 --out results/712-flagsweep.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T21:19:30Z",
+    "wall_s": 0.031972049
+  },
+  "random_caller": {
+    "cells": {
+      "s16_n20": {
+        "abs_dev": 0.009558789888336361,
+        "closed_form": 0.7249412101116637,
+        "flag_rate": 0.7345
+      },
+      "s16_n8": {
+        "abs_dev": 0.004719473833218191,
+        "closed_form": 0.4032805261667818,
+        "flag_rate": 0.408
+      },
+      "s2_n20": {
+        "abs_dev": 9.5367431640625e-7,
+        "closed_form": 0.9999990463256836,
+        "flag_rate": 1.0
+      },
+      "s2_n8": {
+        "abs_dev": 0.0019062499999999982,
+        "closed_form": 0.99609375,
+        "flag_rate": 0.998
+      },
+      "s32_n20": {
+        "abs_dev": 0.0015507153168765608,
+        "closed_form": 0.4700507153168766,
+        "flag_rate": 0.4685
+      },
+      "s32_n8": {
+        "abs_dev": 0.00019987974220567195,
+        "closed_form": 0.22430012025779433,
+        "flag_rate": 0.2245
+      },
+      "s4_n20": {
+        "abs_dev": 0.0018287880610660112,
+        "closed_form": 0.996828788061066,
+        "flag_rate": 0.995
+      },
+      "s4_n8": {
+        "abs_dev": 0.008612915039062474,
+        "closed_form": 0.8998870849609375,
+        "flag_rate": 0.9085
+      },
+      "s64_n20": {
+        "abs_dev": 0.005812855990524057,
+        "closed_form": 0.27018714400947597,
+        "flag_rate": 0.276
+      },
+      "s64_n8": {
+        "abs_dev": 0.002626435029833285,
+        "closed_form": 0.11837356497016671,
+        "flag_rate": 0.121
+      },
+      "s8_n20": {
+        "abs_dev": 0.0057912412260696655,
+        "closed_form": 0.9307912412260697,
+        "flag_rate": 0.925
+      },
+      "s8_n8": {
+        "abs_dev": 0.007391084194183328,
+        "closed_form": 0.6563910841941833,
+        "flag_rate": 0.649
+      }
+    },
+    "flag_rate_at_arg_space_16": 0.408,
+    "flag_rate_at_arg_space_64": 0.121,
+    "gain_n8_to_n20_at_arg_space_16": 0.32650000000000007,
+    "max_abs_dev_from_closed_form": 0.009558789888336361
+  }
+}

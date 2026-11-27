@@ -291,3 +291,7 @@ A uniform random caller with a budget of 4 calls over 10 tools and 10 argument v
 ### flagrate (iteration 708)
 
 Model-free: on 2,000 seeded synthetic tasks (1–3 arguments, domain sizes from {2, 4, 10, 50}), 8 trials per task, the random-argument flag rule (pass@1 ≥ 5%) flagged 32% of tasks against a closed form of 32.45% (`results/708-flagrate.json`, `/flag/flagged_fraction`). The pre-registered secondary bound did not hold: the mean true random pass rate on unflagged tasks was 0.0235, not below 0.02. Reproduce with `cargo run --locked -q -- flagrate --seed 7 --out results/708-flagrate.json`.
+
+### flagsweep (iteration 712)
+
+Model-free: on 2,000 seeded synthetic single-argument tasks per cell, a uniform random caller over 8 trials was flagged by the pass@1 ≥ 5% rule on 40.8% of tasks at argument-space size 16 (closed form 40.33%) and on 12.1% at size 64 (`results/712-flagsweep.json`, `/random_caller/flag_rate_at_arg_space_16`, `/random_caller/flag_rate_at_arg_space_64`). Raising the trial count from 8 to 20 at size 16 raised the flagged fraction by 32.65 percentage points (0.3265 in `/random_caller/gain_n8_to_n20_at_arg_space_16`); the largest deviation from the closed form in any cell was 0.0096 (`/random_caller/max_abs_dev_from_closed_form`). Reproduce with `cargo run --locked -q -- flagsweep --seed 7 --out results/712-flagsweep.json`.

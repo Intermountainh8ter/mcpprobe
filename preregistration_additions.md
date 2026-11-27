@@ -117,3 +117,13 @@ Expected: flagged fraction between 0.29 and 0.36 and within 0.02 of the closed f
 Falsifier: flagged fraction outside [0.29, 0.36], or differing from the closed form in the same file by more than 0.02, or unflagged-task mean true random pass rate at or above 0.02.
 Run: cargo run --locked -q -- flagrate --seed 7 --out results/708-flagrate.json
 Note: tasks and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-27T21:19:12Z flagsweep proposal:151b5b788add632ccb9d6bdec9ffe2a99482a1779f6f1c15439a2a87aad3c96a
+
+Hypothesis: on 2,000 seeded synthetic single-argument tasks per cell, a schema-valid uniform random caller run for n=8 trials is flagged by the pass@1 >= 5% rule at argument-space size S=16 on a fraction between 0.37 and 0.44 (closed form 1-(15/16)^8), within 0.03 of the closed form in every cell of S in {2, 4, 8, 16, 32, 64} and n in {8, 20}; at S=64, n=8 the flagged fraction is at most 0.15, and at S=16 raising n from 8 to 20 raises the flagged fraction by at least 0.25.
+
+Metric: /random_caller/flag_rate_at_arg_space_16.
+Expected: flagged fraction at S=16, n=8 between 0.37 and 0.44; S=64, n=8 at most 0.15; S=16 gain from n=8 to n=20 at least 0.25.
+Falsifier: any cell's flagged fraction differs from its closed form by more than 0.03, S=16 n=8 outside [0.37, 0.44], S=64 n=8 above 0.15, or the S=16 gain from n=8 to n=20 below 0.25.
+Run: cargo run --locked -q -- flagsweep --seed 7 --out results/712-flagsweep.json
+Note: tasks and callers are synthetic by construction; no server is contacted.

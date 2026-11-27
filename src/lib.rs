@@ -19,6 +19,7 @@ pub mod randvalid;
 pub mod poisonsweep;
 pub mod effectfloor;
 pub mod flagrate;
+pub mod flagsweep;
 
 use serde::{Deserialize, Serialize};
 
