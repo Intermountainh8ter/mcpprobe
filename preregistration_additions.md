@@ -37,3 +37,13 @@ Expected: between 0.20 and 0.30 and equal to the zero-required fraction in the s
 Falsifier: empty_args outside [0.20, 0.30] or differing from the zero-required fraction, all_null above 0.01, type_default below 0.5 or equal to 1.0, or accept-all/reject-all deviating from 1.0 and 0.0.
 Run: cargo run --locked -q -- nullcheck --seed 7 --out results/629-nullcheck.json
 Note: schemas and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-27T06:15:32Z nocall proposal:0250c770cee9d6f7758e6638cc16419b569d1c413f024d3537fdbb346ee83ef7
+
+Hypothesis: on 2,000 seeded synthetic tasks where each task is independently a correct-to-abstain task (no tool should be called) with probability 0.2 and otherwise requires one specific tool from a catalogue of 20, a caller that never calls a tool has a task success rate equal to the abstain-task share in the same file (between 0.17 and 0.23), and an always-call caller that picks a uniformly random tool scores at most 0.01 on abstain tasks and at most 0.1 overall.
+
+Metric: /callers/no_tool_call/task_success_rate.
+Expected: between 0.17 and 0.23 and equal to the abstain share in the same file; always_call_random_tool overall success at most 0.1.
+Falsifier: no_tool_call task_success_rate outside [0.17, 0.23] or differing from the abstain share, always_call_random_tool overall success above 0.1, or its success on abstain tasks above 0.01.
+Run: cargo run --locked -q -- nocall --seed 7 --out results/633-nocall.json
+Note: tasks and callers are synthetic by construction; no server is contacted.

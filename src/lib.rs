@@ -11,6 +11,7 @@ pub mod metacheck;
 pub mod gradercheck;
 pub mod validatebench;
 pub mod nullcheck;
+pub mod nocall;
 
 use serde::{Deserialize, Serialize};
 

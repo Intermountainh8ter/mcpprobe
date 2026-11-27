@@ -1,0 +1,33 @@
+{
+  "abstain_share": 0.1955,
+  "callers": {
+    "always_call_random_tool": {
+      "success_on_abstain": 0.0,
+      "success_on_call_tasks": 0.0509633312616532,
+      "task_success_rate": 0.041
+    },
+    "no_tool_call": {
+      "success_on_abstain": 1.0,
+      "success_on_call_tasks": 0.0,
+      "task_success_rate": 0.1955
+    }
+  },
+  "n_tasks": 2000,
+  "n_tools": 20,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- nocall --seed 7 --out results/633-nocall.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T06:15:41Z",
+    "wall_s": 0.001285089
+  }
+}

@@ -263,3 +263,7 @@ Reproduce: `cargo run --locked -q -- gradercheck --seed 7 --out results/614-grad
 ## Null-caller floor (nullcheck)
 
 `mcpprobe nullcheck --seed 7 --out results/629-nullcheck.json` scores null callers against 2,000 seeded synthetic tool schemas under a strict validator (`results/629-nullcheck.json`). Empty arguments pass 25.9% of tools, equal to the zero-required-parameter fraction (25.9%); all-null arguments pass 0.0%; type-default arguments pass 77.35%; accept-all and reject-all score 100.0% and 0.0%.
+
+## No-tool-call floor (nocall)
+
+`mcpprobe nocall --seed 7 --out results/633-nocall.json` scores a never-calls-a-tool caller and an always-calls-a-random-tool caller on 2,000 seeded synthetic tasks, of which 19.55% are correct-to-abstain (`results/633-nocall.json`). The no-call caller succeeds on 19.55% of tasks, equal to the abstain share; the random-tool caller succeeds on 4.1% of tasks, 0.0% of abstain tasks.
