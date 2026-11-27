@@ -20,6 +20,7 @@ pub mod poisonsweep;
 pub mod effectfloor;
 pub mod flagrate;
 pub mod flagsweep;
+pub mod abstainfloor;
 
 use serde::{Deserialize, Serialize};
 

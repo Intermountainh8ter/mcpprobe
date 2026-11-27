@@ -127,3 +127,13 @@ Expected: flagged fraction at S=16, n=8 between 0.37 and 0.44; S=64, n=8 at most
 Falsifier: any cell's flagged fraction differs from its closed form by more than 0.03, S=16 n=8 outside [0.37, 0.44], S=64 n=8 above 0.15, or the S=16 gain from n=8 to n=20 below 0.25.
 Run: cargo run --locked -q -- flagsweep --seed 7 --out results/712-flagsweep.json
 Note: tasks and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-27T21:29:59Z abstainfloor proposal:1131693a41ddd88e586c77e5eaa36428f304bb049791c3aedcd4931ded36dd2a
+
+Hypothesis: on 2,000 seeded synthetic tasks per cell, with each task an abstention-correct task with probability s in {0.05, 0.10, 0.25, 0.50}, a constant-abstain caller scores pass@1 within 0.03 of s in every cell; at s=0.25 its pass@1 is between 0.22 and 0.28; the per-task 5% flag rule fires on abstention-slice tasks and on no non-abstain task in every cell. Overall-mix pass@1 at s=0.05 is reported against the 0.05 threshold without a pre-registered direction beyond the 0.03 band.
+
+Metric: /floor/constant_abstain_score.
+Expected: constant-abstain pass@1 at s=0.25 between 0.22 and 0.28.
+Falsifier: any cell's constant-abstain pass@1 differs from s by more than 0.03, or the s=0.25 value falls outside [0.22, 0.28].
+Run: cargo run --locked -q -- abstainfloor --seed 7 --out results/714-abstainfloor.json
+Note: tasks and callers are synthetic by construction; no server is contacted.

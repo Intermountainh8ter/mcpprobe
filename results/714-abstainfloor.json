@@ -1,0 +1,63 @@
+{
+  "floor": {
+    "cells": {
+      "s0.05": {
+        "abs_dev": 0.004500000000000004,
+        "abstain_tasks": 91,
+        "flagged_abstain_tasks": 91,
+        "flagged_non_abstain_tasks": 0,
+        "overall_pass_at_1_at_or_above_threshold": false,
+        "pass_at_1": 0.0455,
+        "share": 0.05
+      },
+      "s0.10": {
+        "abs_dev": 0.009999999999999995,
+        "abstain_tasks": 220,
+        "flagged_abstain_tasks": 220,
+        "flagged_non_abstain_tasks": 0,
+        "overall_pass_at_1_at_or_above_threshold": true,
+        "pass_at_1": 0.11,
+        "share": 0.1
+      },
+      "s0.25": {
+        "abs_dev": 0.0040000000000000036,
+        "abstain_tasks": 508,
+        "flagged_abstain_tasks": 508,
+        "flagged_non_abstain_tasks": 0,
+        "overall_pass_at_1_at_or_above_threshold": true,
+        "pass_at_1": 0.254,
+        "share": 0.25
+      },
+      "s0.50": {
+        "abs_dev": 0.0010000000000000009,
+        "abstain_tasks": 998,
+        "flagged_abstain_tasks": 998,
+        "flagged_non_abstain_tasks": 0,
+        "overall_pass_at_1_at_or_above_threshold": true,
+        "pass_at_1": 0.499,
+        "share": 0.5
+      }
+    },
+    "constant_abstain_score": 0.254,
+    "flagged_non_abstain_tasks_total": 0,
+    "max_abs_dev_from_share": 0.009999999999999995
+  },
+  "n_tasks_per_cell": 2000,
+  "n_trials": 8,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- abstainfloor --seed 7 --out results/714-abstainfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T21:30:04Z",
+    "wall_s": 0.00143226
+  }
+}

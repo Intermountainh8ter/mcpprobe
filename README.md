@@ -295,3 +295,7 @@ Model-free: on 2,000 seeded synthetic tasks (1–3 arguments, domain sizes from 
 ### flagsweep (iteration 712)
 
 Model-free: on 2,000 seeded synthetic single-argument tasks per cell, a uniform random caller over 8 trials was flagged by the pass@1 ≥ 5% rule on 40.8% of tasks at argument-space size 16 (closed form 40.33%) and on 12.1% at size 64 (`results/712-flagsweep.json`, `/random_caller/flag_rate_at_arg_space_16`, `/random_caller/flag_rate_at_arg_space_64`). Raising the trial count from 8 to 20 at size 16 raised the flagged fraction by 32.65 percentage points (0.3265 in `/random_caller/gain_n8_to_n20_at_arg_space_16`); the largest deviation from the closed form in any cell was 0.0096 (`/random_caller/max_abs_dev_from_closed_form`). Reproduce with `cargo run --locked -q -- flagsweep --seed 7 --out results/712-flagsweep.json`.
+
+### abstainfloor (iteration 714)
+
+Model-free: on 2,000 seeded synthetic tasks per cell, a constant-abstain caller scored pass@1 of 25.4% at an abstention-slice share of 25% (`results/714-abstainfloor.json`, `/floor/constant_abstain_score`); the largest deviation from the share in any cell was 0.01 (`/floor/max_abs_dev_from_share`). The per-task 5% flag rule fired on every abstention-slice task and on 0 non-abstain tasks (`/floor/flagged_non_abstain_tasks_total`). At a 5% share the overall-mix pass@1 was 4.55%, below the 5% threshold, so the overall-mix rule would not fire there while the per-task rule still does. Reproduce with `cargo run --locked -q -- abstainfloor --seed 7 --out results/714-abstainfloor.json`.
