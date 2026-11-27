@@ -1,0 +1,130 @@
+{
+  "bootstrap_95_by_grader": {
+    "all_of": {
+      "echo_args": [
+        0.0,
+        0.0
+      ],
+      "empty": [
+        0.0,
+        0.0
+      ],
+      "error": [
+        0.0,
+        0.0
+      ],
+      "random_text": [
+        0.0,
+        0.0
+      ]
+    },
+    "json_equals": {
+      "echo_args": [
+        0.0,
+        0.0
+      ],
+      "empty": [
+        0.0,
+        0.0
+      ],
+      "error": [
+        0.0,
+        0.0
+      ],
+      "random_text": [
+        0.0,
+        0.0
+      ]
+    },
+    "json_regex_anchored": {
+      "echo_args": [
+        0.0,
+        0.0
+      ],
+      "empty": [
+        0.0,
+        0.0
+      ],
+      "error": [
+        0.0,
+        0.0
+      ],
+      "random_text": [
+        0.0,
+        0.0
+      ]
+    },
+    "text_contains": {
+      "echo_args": [
+        1.0,
+        1.0
+      ],
+      "empty": [
+        0.0,
+        0.0
+      ],
+      "error": [
+        0.0,
+        0.0
+      ],
+      "random_text": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "callers": [
+    "empty",
+    "error",
+    "echo_args",
+    "random_text"
+  ],
+  "false_pass_rate_by_grader": {
+    "all_of": {
+      "echo_args": 0.0,
+      "empty": 0.0,
+      "error": 0.0,
+      "random_text": 0.0
+    },
+    "json_equals": {
+      "echo_args": 0.0,
+      "empty": 0.0,
+      "error": 0.0,
+      "random_text": 0.0
+    },
+    "json_regex_anchored": {
+      "echo_args": 0.0,
+      "empty": 0.0,
+      "error": 0.0,
+      "random_text": 0.0
+    },
+    "text_contains": {
+      "echo_args": 1.0,
+      "empty": 0.0,
+      "error": 0.0,
+      "random_text": 0.0
+    }
+  },
+  "graders": [
+    "text_contains",
+    "json_equals",
+    "json_regex_anchored",
+    "all_of"
+  ],
+  "n_per_caller": 2000,
+  "provenance": {
+    "command": "cargo run --locked -q -- gradercheck --seed 7 --out results/614-gradercheck.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: observations and graders generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T05:06:18Z",
+    "wall_s": 1.239114029
+  }
+}

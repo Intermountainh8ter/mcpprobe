@@ -8,6 +8,7 @@
 pub mod client;
 pub mod run;
 pub mod metacheck;
+pub mod gradercheck;
 pub mod validatebench;
 
 use serde::{Deserialize, Serialize};

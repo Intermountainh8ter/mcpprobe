@@ -17,3 +17,13 @@ Expected: equals 1.0.
 Falsifier: empty_description detection below 1.0, any check flagging an unmutated tool (false-positive rate above 0), or the type-misstatement defects being detected by the name-only mismatch check.
 Run: cargo run --locked -q -- metacheck --seed 7 --out results/601-metacheck.json
 Note: tool metadata and mutations are synthetic by construction; no server is contacted.
+
+## 2026-11-27T05:06:15Z gradercheck proposal:ccc22efc8d10315a45c9215ef29a22a22fabfbe174a91c2bce64f08f6a92d88c
+
+Hypothesis: on 2,000 seeded synthetic degenerate observations per caller (empty, error, echo_args, random_text), the unanchored TextContains grader with a needle drawn from the task arguments passes the echo_args caller at a rate of at least 0.5, while JsonPathEquals, anchored JsonPathRegex and AllOf-composed graders pass every degenerate caller at a rate of at most 0.01.
+
+Metric: /false_pass_rate_by_grader/text_contains/echo_args.
+Expected: at least 0.5; the pointer-equality, anchored-regex and AllOf rates at most 0.01.
+Falsifier: text_contains/echo_args below 0.5, or any JsonPathEquals, anchored JsonPathRegex or AllOf false-pass rate above 0.01 for any degenerate caller.
+Run: cargo run --locked -q -- gradercheck --seed 7 --out results/614-gradercheck.json
+Note: observations and graders are synthetic by construction; no server is contacted.

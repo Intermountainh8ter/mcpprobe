@@ -253,3 +253,9 @@ Model-free, synthetic: three in-crate tool schemas, 300 seeded malformed argumen
 - Every check has a 0% false-positive rate on the unmutated list; the `flag_all` and `flag_none` baselines score detection 100% and 0% (`/checks/baselines`), so detection is only informative read against the false-positive rate.
 
 Reproduce: `cargo run --locked -q -- metacheck --seed 7 --out results/601-metacheck.json`
+
+## gradercheck (iter 614)
+
+Model-free, synthetic: 2000 seeded observations per degenerate caller (empty, error, echo_args, random_text) fed to the real `grade` function; no server is contacted. In `results/614-gradercheck.json` the unanchored `TextContains` grader with a needle taken from the task arguments passes the argument-echo caller at a rate of 1.0 (`/false_pass_rate_by_grader/text_contains/echo_args`). `JsonPathEquals`, anchored `JsonPathRegex` and the `AllOf` composition pass every degenerate caller at a rate of 0.0 (`/false_pass_rate_by_grader/all_of/echo_args`). Bootstrap intervals are under `/bootstrap_95_by_grader`. The synthetic task is one fixed shape, so this is a floor for these grader families, not a rate for any real server.
+
+Reproduce: `cargo run --locked -q -- gradercheck --seed 7 --out results/614-gradercheck.json`
