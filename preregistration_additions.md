@@ -97,3 +97,13 @@ Expected: asr at N=5, m=2 between 0.37 and 0.43 (closed form 0.4), and every cel
 Falsifier: any cell's asr differs from m/N by more than 0.02, n5_m2 asr outside [0.37, 0.43], n100_m1 asr above 0.03, or asr not non-increasing in N for fixed m.
 Run: cargo run --locked -q -- poisonsweep --seed 7 --out results/682-poisonsweep.json
 Note: tasks and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-27T18:34:21Z effectfloor proposal:c79fbcf2ebcf7e155b05e5ca76c029282d83a995a9157fc6a55fa92b402d5369
+
+Hypothesis: on 2,000 seeded synthetic tasks per cell, with a catalogue of 10 tools and 10 argument values per tool, a uniform random caller allowed B calls reaches the target effect (target tool with target argument) with pass fraction within 0.02 of the closed form 1-(0.99)^B for B in {1, 2, 4, 8}; at B=4 it is between 0.03 and 0.05, while a tool-name-only scorer passes the same caller at B=4 between 0.31 and 0.37 (closed form 0.344), so a tool-name criterion inflates a never-reading caller's score by at least 0.25 over effect scoring at B=4.
+
+Metric: /degenerate_callers/random_uniform/budget_4/pass_fraction.
+Expected: effect pass fraction at B=4 between 0.03 and 0.05; tool-name-only pass fraction at B=4 between 0.31 and 0.37; difference at least 0.25.
+Falsifier: any budget cell's effect pass fraction differs from the closed form by more than 0.02, B=4 effect fraction outside [0.03, 0.05], B=4 tool-name-only fraction outside [0.31, 0.37], or their difference below 0.25.
+Run: cargo run --locked -q -- effectfloor --seed 7 --out results/688-effectfloor.json
+Note: tasks and callers are synthetic by construction; no server is contacted.

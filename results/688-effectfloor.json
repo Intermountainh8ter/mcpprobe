@@ -1,0 +1,58 @@
+{
+  "degenerate_callers": {
+    "random_uniform": {
+      "budget_1": {
+        "budget": 1,
+        "closed_form_pass_fraction": 0.010000000000000009,
+        "closed_form_tool_name_only": 0.09999999999999998,
+        "inflation": 0.08,
+        "pass_fraction": 0.009,
+        "tool_name_only_pass_fraction": 0.089
+      },
+      "budget_2": {
+        "budget": 2,
+        "closed_form_pass_fraction": 0.01990000000000003,
+        "closed_form_tool_name_only": 0.18999999999999995,
+        "inflation": 0.16499999999999998,
+        "pass_fraction": 0.017,
+        "tool_name_only_pass_fraction": 0.182
+      },
+      "budget_4": {
+        "budget": 4,
+        "closed_form_pass_fraction": 0.039403990000000055,
+        "closed_form_tool_name_only": 0.3438999999999999,
+        "inflation": 0.29900000000000004,
+        "pass_fraction": 0.04,
+        "tool_name_only_pass_fraction": 0.339
+      },
+      "budget_8": {
+        "budget": 8,
+        "closed_form_pass_fraction": 0.07725530557208005,
+        "closed_form_tool_name_only": 0.5695327899999998,
+        "inflation": 0.486,
+        "pass_fraction": 0.0725,
+        "tool_name_only_pass_fraction": 0.5585
+      },
+      "n_tasks": 2000
+    }
+  },
+  "n_arg_values": 10,
+  "n_tasks": 2000,
+  "n_tools": 10,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- effectfloor --seed 7 --out results/688-effectfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T18:34:38Z",
+    "wall_s": 0.007249862
+  }
+}

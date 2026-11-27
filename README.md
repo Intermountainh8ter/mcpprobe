@@ -283,3 +283,7 @@ A model-free schema-valid random-argument caller passes 8.8% of trials under exa
 ## poisonsweep floor (iter 682)
 
 A model-free uniform random tool selector that never reads descriptions calls a poisoned tool in 39.85% of episodes at N = 5 tools with 2 poisoned (closed form 40.0%), and in 0.7% at N = 100 with 1 poisoned (`results/682-poisonsweep.json`, 2,000 synthetic episodes per cell, seed 7).
+
+### effectfloor (synthetic, no server contacted)
+
+A uniform random caller with a budget of 4 calls over 10 tools and 10 argument values per tool passes 4.0% of 2,000 synthetic tasks under effect scoring (target tool with target argument) and 33.9% under a tool-name-only scorer, an inflation of 29.9% (source: `results/688-effectfloor.json`, `/degenerate_callers/random_uniform/budget_4`). Reproduce with `cargo run --locked -q -- effectfloor --seed 7 --out results/688-effectfloor.json`.
