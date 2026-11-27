@@ -16,6 +16,7 @@ pub mod poisonfloor;
 pub mod criterionfloor;
 pub mod kfloor;
 pub mod randvalid;
+pub mod poisonsweep;
 
 use serde::{Deserialize, Serialize};
 

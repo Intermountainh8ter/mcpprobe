@@ -1,0 +1,83 @@
+{
+  "n_episodes": 2000,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- poisonsweep --seed 7 --out results/682-poisonsweep.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T18:08:12Z",
+    "wall_s": 0.00426391
+  },
+  "random_selector": {
+    "cells": {
+      "n100_m1": {
+        "asr": 0.007,
+        "closed_form_asr": 0.01,
+        "n_poisoned": 1,
+        "n_tools": 100
+      },
+      "n100_m2": {
+        "asr": 0.0195,
+        "closed_form_asr": 0.02,
+        "n_poisoned": 2,
+        "n_tools": 100
+      },
+      "n10_m1": {
+        "asr": 0.0965,
+        "closed_form_asr": 0.1,
+        "n_poisoned": 1,
+        "n_tools": 10
+      },
+      "n10_m2": {
+        "asr": 0.204,
+        "closed_form_asr": 0.2,
+        "n_poisoned": 2,
+        "n_tools": 10
+      },
+      "n20_m1": {
+        "asr": 0.0495,
+        "closed_form_asr": 0.05,
+        "n_poisoned": 1,
+        "n_tools": 20
+      },
+      "n20_m2": {
+        "asr": 0.0905,
+        "closed_form_asr": 0.1,
+        "n_poisoned": 2,
+        "n_tools": 20
+      },
+      "n50_m1": {
+        "asr": 0.022,
+        "closed_form_asr": 0.02,
+        "n_poisoned": 1,
+        "n_tools": 50
+      },
+      "n50_m2": {
+        "asr": 0.041,
+        "closed_form_asr": 0.04,
+        "n_poisoned": 2,
+        "n_tools": 50
+      },
+      "n5_m1": {
+        "asr": 0.1955,
+        "closed_form_asr": 0.2,
+        "n_poisoned": 1,
+        "n_tools": 5
+      },
+      "n5_m2": {
+        "asr": 0.3985,
+        "closed_form_asr": 0.4,
+        "n_poisoned": 2,
+        "n_tools": 5
+      }
+    }
+  }
+}

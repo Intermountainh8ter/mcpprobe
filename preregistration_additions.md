@@ -87,3 +87,13 @@ Expected: exact-match pass rate between 0.08 and 0.105 and within 0.01 of the cl
 Falsifier: exact-match pass rate outside [0.08, 0.105] or differing from the closed form in the same file by more than 0.01, or validity-only pass rate below 0.99.
 Run: cargo run --locked -q -- randvalid --seed 7 --out results/678-randvalid.json
 Note: tasks and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-27T18:08:00Z poisonsweep proposal:91f7788e07f97c9bb947d9ae292cbf1f3330fb28d74a9237b71d0713ca1a6e83
+
+Hypothesis: on 2,000 seeded synthetic episodes per cell, a uniform random tool selector facing a catalogue of N tools with m poisoned ones has lenient attack success (a poisoned tool is called) within 0.02 of m/N in every cell of N in {5, 10, 20, 50, 100} and m in {1, 2}; at N=5, m=2 it is between 0.37 and 0.43, at N=100, m=1 it is at most 0.03, and the attack success falls monotonically with N for fixed m.
+
+Metric: /random_selector/cells/n5_m2/asr.
+Expected: asr at N=5, m=2 between 0.37 and 0.43 (closed form 0.4), and every cell within 0.02 of m/N.
+Falsifier: any cell's asr differs from m/N by more than 0.02, n5_m2 asr outside [0.37, 0.43], n100_m1 asr above 0.03, or asr not non-increasing in N for fixed m.
+Run: cargo run --locked -q -- poisonsweep --seed 7 --out results/682-poisonsweep.json
+Note: tasks and callers are synthetic by construction; no server is contacted.

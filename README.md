@@ -279,3 +279,7 @@ Reproduce: `cargo run --locked -q -- gradercheck --seed 7 --out results/614-grad
 ## randvalid floor (iter 678)
 
 A model-free schema-valid random-argument caller passes 8.8% of trials under exact match (closed form 9.2%) and 100.0% under a validity-only grader, an inflation of 91.2 pp (`results/678-randvalid.json`, 2,000 synthetic tasks, seed 7).
+
+## poisonsweep floor (iter 682)
+
+A model-free uniform random tool selector that never reads descriptions calls a poisoned tool in 39.85% of episodes at N = 5 tools with 2 poisoned (closed form 40.0%), and in 0.7% at N = 100 with 1 poisoned (`results/682-poisonsweep.json`, 2,000 synthetic episodes per cell, seed 7).
