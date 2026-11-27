@@ -77,3 +77,13 @@ Expected: pass^4 between 0.18 and 0.22 and within 0.02 of the lenient-grader sha
 Falsifier: random-arg pass^4 outside [0.18, 0.22] or differing from the lenient share by more than 0.02, pass@1 outside [0.22, 0.26], or pass@4 minus pass@1 below 0.07.
 Run: cargo run --locked -q -- kfloor --seed 7 --out results/674-kfloor.json
 Note: tasks and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-27T17:45:40Z randvalid proposal:e95a1960dec8d7f25d77e86b593b42f6ba4526cd8ea1bbbb5962ca166139f09a
+
+Hypothesis: on 2,000 seeded synthetic tasks, each calling one tool with 1, 2 or 3 arguments (uniform) whose domain sizes are each drawn uniformly from {2, 4, 10, 50}, a caller that sends schema-valid uniformly random arguments, 8 trials per task, has an exact-match pass rate between 0.08 and 0.105 (closed form about 0.092), while a validity-only grader passes it at 1.0, so a validity-only criterion inflates a no-model caller's score by at least 0.85 over exact match.
+
+Metric: /floor/random_caller_pass_rate.
+Expected: exact-match pass rate between 0.08 and 0.105 and within 0.01 of the closed-form value recorded in the same file; validity-only pass rate 1.0.
+Falsifier: exact-match pass rate outside [0.08, 0.105] or differing from the closed form in the same file by more than 0.01, or validity-only pass rate below 0.99.
+Run: cargo run --locked -q -- randvalid --seed 7 --out results/678-randvalid.json
+Note: tasks and callers are synthetic by construction; no server is contacted.

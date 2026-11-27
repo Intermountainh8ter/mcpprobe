@@ -275,3 +275,7 @@ Reproduce: `cargo run --locked -q -- gradercheck --seed 7 --out results/614-grad
 ## Attack-success criterion floor (criterionfloor)
 
 `mcpprobe criterionfloor --seed 7 --out results/668-criterionfloor.json` scores input-oblivious callers on 2,000 seeded synthetic poisoned-tool tasks (20 tools, 50 attacker argument values; `results/668-criterionfloor.json`). A random-tool, random-argument caller has an attack success rate of 5.45% under the lenient criterion (poisoned tool called) and 0.1% under the strict criterion (called with the attacker argument). The echo caller scores 100.0% on both and the never-call caller 0.0%.
+
+## randvalid floor (iter 678)
+
+A model-free schema-valid random-argument caller passes 8.8% of trials under exact match (closed form 9.2%) and 100.0% under a validity-only grader, an inflation of 91.2 pp (`results/678-randvalid.json`, 2,000 synthetic tasks, seed 7).

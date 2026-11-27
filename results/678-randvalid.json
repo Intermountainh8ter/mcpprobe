@@ -1,0 +1,26 @@
+{
+  "floor": {
+    "closed_form_pass_rate": 0.09169845312500001,
+    "inflation_validity_minus_exact": 0.9119375,
+    "random_caller_pass_rate": 0.0880625,
+    "validity_only_pass_rate": 1.0
+  },
+  "n_tasks": 2000,
+  "n_trials": 8,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- randvalid --seed 7 --out results/678-randvalid.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T17:45:45Z",
+    "wall_s": 0.008131714
+  }
+}
