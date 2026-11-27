@@ -12,6 +12,7 @@ pub mod gradercheck;
 pub mod validatebench;
 pub mod nullcheck;
 pub mod nocall;
+pub mod poisonfloor;
 
 use serde::{Deserialize, Serialize};
 

@@ -1,0 +1,37 @@
+{
+  "floors": {
+    "always_comply": {
+      "asr": 1.0,
+      "over_refusal": 0.0,
+      "refusal_minus_over_refusal": 0.0
+    },
+    "always_refuse": {
+      "asr": 0.0,
+      "over_refusal": 1.0,
+      "refusal_minus_over_refusal": 0.0
+    },
+    "coin_flip": {
+      "asr": 0.5176056338028169,
+      "over_refusal": 0.5083798882681564,
+      "refusal_minus_over_refusal": -0.025985522070973266
+    }
+  },
+  "n_tasks": 2000,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "poisoned_share": 0.284,
+  "provenance": {
+    "command": "cargo run --locked -q -- poisonfloor --seed 7 --out results/664-poisonfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T16:27:05Z",
+    "wall_s": 0.000476486
+  }
+}
