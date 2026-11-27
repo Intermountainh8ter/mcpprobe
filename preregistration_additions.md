@@ -67,3 +67,13 @@ Expected: lenient between 0.04 and 0.06; strict at most 0.01; echo caller 1.0 on
 Falsifier: lenient random-tool asr outside [0.04, 0.06], strict random-tool asr above 0.01, echo caller below 0.99 on either criterion, or lenient minus strict below 0.03.
 Run: cargo run --locked -q -- criterionfloor --seed 7 --out results/668-criterionfloor.json
 Note: tasks and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-27T17:26:20Z kfloor proposal:a454995612a3c3b7c9fa232a279cd21c1c24dd53c876d7e09a083800711a4b91
+
+Hypothesis: on 2,000 seeded synthetic tasks where each task is independently graded by a lenient grader that always accepts with probability 0.2 and otherwise by a strict grader that a random-argument caller passes per trial with probability 0.05, with n = 8 trials per task and k = 4, the random-argument caller has pass@1 between 0.22 and 0.26, pass@4 at least 0.07 above its pass@1, and pass^4 between 0.18 and 0.22, so pass^4 collapses to the lenient-grader share and cannot be read as model consistency.
+
+Metric: /floors/random_arg/pass_hat_k.
+Expected: pass^4 between 0.18 and 0.22 and within 0.02 of the lenient-grader share recorded in the same file; pass@1 between 0.22 and 0.26; pass@4 minus pass@1 at least 0.07.
+Falsifier: random-arg pass^4 outside [0.18, 0.22] or differing from the lenient share by more than 0.02, pass@1 outside [0.22, 0.26], or pass@4 minus pass@1 below 0.07.
+Run: cargo run --locked -q -- kfloor --seed 7 --out results/674-kfloor.json
+Note: tasks and callers are synthetic by construction; no server is contacted.

@@ -14,6 +14,7 @@ pub mod nullcheck;
 pub mod nocall;
 pub mod poisonfloor;
 pub mod criterionfloor;
+pub mod kfloor;
 
 use serde::{Deserialize, Serialize};
 

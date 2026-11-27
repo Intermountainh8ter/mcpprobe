@@ -1,0 +1,31 @@
+{
+  "floors": {
+    "random_arg": {
+      "pass_at_1": 0.231125,
+      "pass_at_k": 0.3386357142857146,
+      "pass_at_k_minus_pass_at_1": 0.10751071428571458,
+      "pass_hat_k": 0.19150714285714288
+    }
+  },
+  "k": 4,
+  "lenient_share": 0.1915,
+  "n_tasks": 2000,
+  "n_trials": 8,
+  "note": "tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- kfloor --seed 7 --out results/674-kfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T17:26:34Z",
+    "wall_s": 0.002300629
+  },
+  "strict_pass_prob": 0.05
+}
