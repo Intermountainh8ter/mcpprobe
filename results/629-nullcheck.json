@@ -1,0 +1,29 @@
+{
+  "n_schemas": 2000,
+  "note": "schemas and callers are synthetic by construction; no server is contacted",
+  "null_caller": {
+    "pass_fraction": {
+      "accept_all": 1.0,
+      "all_null": 0.0,
+      "empty_args": 0.259,
+      "reject_all": 0.0,
+      "type_default": 0.7735
+    }
+  },
+  "provenance": {
+    "command": "cargo run --locked -q -- nullcheck --seed 7 --out results/629-nullcheck.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tool schemas and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T06:02:32Z",
+    "wall_s": 0.052103472
+  },
+  "zero_required_fraction": 0.259
+}

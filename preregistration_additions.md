@@ -27,3 +27,13 @@ Expected: at least 0.5; the pointer-equality, anchored-regex and AllOf rates at 
 Falsifier: text_contains/echo_args below 0.5, or any JsonPathEquals, anchored JsonPathRegex or AllOf false-pass rate above 0.01 for any degenerate caller.
 Run: cargo run --locked -q -- gradercheck --seed 7 --out results/614-gradercheck.json
 Note: observations and graders are synthetic by construction; no server is contacted.
+
+## 2026-11-27T06:02:07Z nullcheck proposal:6b0e20958eb9270b67d880c0fe6a1f3e95de83c21e6784cd739ad076f613f048
+
+Hypothesis: on 2,000 seeded synthetic tool schemas where each tool has 0 to 3 required parameters drawn uniformly and each required string parameter carries minLength 1 with probability 0.5, a caller sending empty arguments passes a strict validator on a fraction of tools equal to the fraction of tools with zero required parameters (between 0.20 and 0.30), an all-null caller passes on at most 0.01 of tools, and a type-default caller (empty string, 0, false) passes on at least 0.5 of tools but strictly fewer than the accept-all baseline; accept-all and reject-all score 1.0 and 0.0.
+
+Metric: /null_caller/pass_fraction/empty_args.
+Expected: between 0.20 and 0.30 and equal to the zero-required fraction in the same file; all_null at most 0.01; type_default at least 0.5 and below 1.0.
+Falsifier: empty_args outside [0.20, 0.30] or differing from the zero-required fraction, all_null above 0.01, type_default below 0.5 or equal to 1.0, or accept-all/reject-all deviating from 1.0 and 0.0.
+Run: cargo run --locked -q -- nullcheck --seed 7 --out results/629-nullcheck.json
+Note: schemas and callers are synthetic by construction; no server is contacted.

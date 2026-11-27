@@ -10,6 +10,7 @@ pub mod run;
 pub mod metacheck;
 pub mod gradercheck;
 pub mod validatebench;
+pub mod nullcheck;
 
 use serde::{Deserialize, Serialize};
 
