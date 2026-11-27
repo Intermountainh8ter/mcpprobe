@@ -55,6 +55,15 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Model-free static tool-metadata checks against seeded planted defects.
+    Metacheck {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 300)]
+        per_class: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     Version,
 }
 
@@ -140,6 +149,32 @@ fn main() -> anyhow::Result<()> {
             if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
             std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
             println!("{}", serde_json::to_string_pretty(&v["rejection_rate_by_validator"])?);
+        }
+        Cmd::Metacheck { seed, per_class, out } => {
+            let t0 = std::time::Instant::now();
+            let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let (days, rem) = (now / 86400, now % 86400);
+            let z = days as i64 + 719468;
+            let era = z / 146097;
+            let doe = z - era * 146097;
+            let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+            let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+            let mp = (5 * doy + 2) / 153;
+            let d = doy - (153 * mp + 2) / 5 + 1;
+            let m = if mp < 10 { mp + 3 } else { mp - 9 };
+            let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+            let mut v = mcpprobe::metacheck::run(seed, per_class);
+            v["provenance"] = serde_json::json!({
+                "started_at": format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}Z", y, m, d, rem / 3600, rem % 3600 / 60, rem % 60),
+                "seeds": [seed],
+                "command": format!("cargo run --locked -q -- metacheck --seed {seed} --out results/601-metacheck.json"),
+                "hardware": format!("{} {} (cpu only)", std::env::consts::OS, std::env::consts::ARCH),
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: tool metadata and mutations generated in-crate from a seeded PRNG, no external data", "license": "MIT (this repository)"}],
+            });
+            if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
+            println!("{}", serde_json::to_string_pretty(&v["checks"]["by_name"])?);
         }
         Cmd::Version => println!("mcpprobe {}", env!("CARGO_PKG_VERSION")),
     }

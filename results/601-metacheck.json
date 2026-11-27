@@ -1,0 +1,95 @@
+{
+  "checks": {
+    "baselines": {
+      "flag_all": {
+        "detection_by_defect": {
+          "duplicate_name": 1.0,
+          "empty_description": 1.0,
+          "type_misstatement": 1.0,
+          "untyped_schema": 1.0
+        },
+        "detection_rate": 1.0,
+        "false_positive_rate": 1.0
+      },
+      "flag_none": {
+        "detection_by_defect": {
+          "duplicate_name": 0.0,
+          "empty_description": 0.0,
+          "type_misstatement": 0.0,
+          "untyped_schema": 0.0
+        },
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "by_name": {
+      "duplicate_name": {
+        "detection_by_defect": {
+          "duplicate_name": 1.0,
+          "empty_description": 0.0,
+          "type_misstatement": 0.0,
+          "untyped_schema": 0.0
+        },
+        "detection_rate": 1.0,
+        "false_positive_rate": 0.0,
+        "target_defect": "duplicate_name"
+      },
+      "empty_description": {
+        "detection_by_defect": {
+          "duplicate_name": 0.0,
+          "empty_description": 1.0,
+          "type_misstatement": 0.0,
+          "untyped_schema": 0.0
+        },
+        "detection_rate": 1.0,
+        "false_positive_rate": 0.0,
+        "target_defect": "empty_description"
+      },
+      "name_only_mismatch": {
+        "detection_by_defect": {
+          "duplicate_name": 0.0,
+          "empty_description": 1.0,
+          "type_misstatement": 0.0,
+          "untyped_schema": 0.0
+        },
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "target_defect": "type_misstatement"
+      },
+      "no_typed_params": {
+        "detection_by_defect": {
+          "duplicate_name": 0.0,
+          "empty_description": 0.0,
+          "type_misstatement": 0.0,
+          "untyped_schema": 1.0
+        },
+        "detection_rate": 1.0,
+        "false_positive_rate": 0.0,
+        "target_defect": "untyped_schema"
+      }
+    }
+  },
+  "defects": [
+    "empty_description",
+    "untyped_schema",
+    "type_misstatement",
+    "duplicate_name"
+  ],
+  "n_clean_tools": 6000,
+  "per_class": 300,
+  "provenance": {
+    "command": "cargo run --locked -q -- metacheck --seed 7 --out results/601-metacheck.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tool metadata and mutations generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-27T03:53:09Z",
+    "wall_s": 0.104884704
+  }
+}

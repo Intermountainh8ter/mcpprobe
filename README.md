@@ -243,3 +243,13 @@ MIT. See `LICENSE`.
 ## validatebench (iter 597)
 
 Model-free, synthetic: three in-crate tool schemas, 300 seeded malformed argument sets per mutation class, no server contacted. In `results/597-validatebench.json` the strict validator rejects 1.0 of `missing_required` mutations (`/rejection_rate_by_mutation/missing_required`). The lax validator (no additionalProperties or length check) rejects 0.0 of `extra_field` (`/rejection_rate_by_validator/lax/extra_field`) and 0.0 of `oversize` (`/rejection_rate_by_validator/lax/oversize`); accept-all rejects 0.0 and reject-all 1.0 of every class, so a rejection rate is only informative next to those baselines. Reproduce: `cargo run --locked -q -- validatebench --seed 7 --out results/597-validatebench.json`.
+
+## metacheck (synthetic)
+
+`mcpprobe metacheck` runs four static checks over synthetic, in-crate tool metadata with seeded planted defects; no server is contacted and no recorded `tools/list` is used. Results are in `results/601-metacheck.json` (300 mutations per defect class, seed 7).
+
+- `empty_description` detects 100% of empty-description defects and `no_typed_params` detects 100% of untyped-schema defects (`/checks/by_name/empty_description/detection_rate`, `/checks/by_name/no_typed_params/detection_rate`).
+- `name_only_mismatch` detects 0% of type-misstatement defects (`/checks/by_name/name_only_mismatch/detection_rate`); it only compares parameter names.
+- Every check has a 0% false-positive rate on the unmutated list; the `flag_all` and `flag_none` baselines score detection 100% and 0% (`/checks/baselines`), so detection is only informative read against the false-positive rate.
+
+Reproduce: `cargo run --locked -q -- metacheck --seed 7 --out results/601-metacheck.json`
