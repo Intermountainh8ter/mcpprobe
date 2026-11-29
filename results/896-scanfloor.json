@@ -1,0 +1,92 @@
+{
+  "n_servers_per_cell": 2000,
+  "note": "SIMULATED: servers and scanners are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- scanfloor --seed 7 --out results/896-scanfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T10:59:42Z",
+    "wall_s": 0.002827325
+  },
+  "scanner": {
+    "cells": {
+      "b0.05": {
+        "base_rate": 0.05,
+        "flag_all": {
+          "flagged": 2000,
+          "precision": 0.0505,
+          "recall": 1.0
+        },
+        "precision_margin_over_flag_all": 0.08463513513513514,
+        "random_flag": {
+          "flagged": 988,
+          "precision": 0.053643724696356275,
+          "recall": 0.5247524752475248
+        },
+        "realised_risky_share": 0.0505,
+        "scanner": {
+          "flagged": 666,
+          "precision": 0.13513513513513514,
+          "recall": 0.8910891089108911
+        }
+      },
+      "b0.20": {
+        "base_rate": 0.2,
+        "flag_all": {
+          "flagged": 2000,
+          "precision": 0.217,
+          "recall": 1.0
+        },
+        "precision_margin_over_flag_all": 0.24600715990453462,
+        "random_flag": {
+          "flagged": 1003,
+          "precision": 0.20638085742771686,
+          "recall": 0.4769585253456221
+        },
+        "realised_risky_share": 0.217,
+        "scanner": {
+          "flagged": 838,
+          "precision": 0.4630071599045346,
+          "recall": 0.8940092165898618
+        }
+      },
+      "b0.50": {
+        "base_rate": 0.5,
+        "flag_all": {
+          "flagged": 2000,
+          "precision": 0.499,
+          "recall": 1.0
+        },
+        "precision_margin_over_flag_all": 0.24724373956594325,
+        "random_flag": {
+          "flagged": 1016,
+          "precision": 0.5108267716535433,
+          "recall": 0.5200400801603207
+        },
+        "realised_risky_share": 0.499,
+        "scanner": {
+          "flagged": 1198,
+          "precision": 0.7462437395659433,
+          "recall": 0.8957915831663327
+        }
+      }
+    },
+    "max_flag_all_abs_dev_from_base_rate": 0.016999999999999987,
+    "max_random_flag_abs_dev_from_base_rate": 0.010826771653543288,
+    "min_flag_all_recall": 1.0,
+    "precision_margin_over_flag_all": 0.24600715990453462
+  },
+  "scanner_model": {
+    "false_positive_rate": 0.3,
+    "random_flag_probability": 0.5,
+    "sensitivity": 0.9
+  }
+}

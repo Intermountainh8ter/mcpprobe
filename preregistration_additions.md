@@ -137,3 +137,13 @@ Expected: constant-abstain pass@1 at s=0.25 between 0.22 and 0.28.
 Falsifier: any cell's constant-abstain pass@1 differs from s by more than 0.03, or the s=0.25 value falls outside [0.22, 0.28].
 Run: cargo run --locked -q -- abstainfloor --seed 7 --out results/714-abstainfloor.json
 Note: tasks and callers are synthetic by construction; no server is contacted.
+
+## 2026-11-29T10:59:24Z scanfloor proposal:daea2cb0d091c7dcbf83cd7ddd3786f5744bc7be3334499f22cd491466fda7c2
+
+Hypothesis: on 2,000 seeded synthetic servers per cell with true-risk base rate b in {0.05, 0.20, 0.50}, a flag-everything baseline has precision within 0.03 of b in every cell and recall 1.0, a random-flag baseline at flag probability 0.5 has precision within 0.03 of b, and a simulated scanner with sensitivity 0.9 and false-positive rate 0.3 at b=0.20 has precision between 0.19 and 0.27 above the flag-everything precision (closed form about 0.229).
+
+Metric: /scanner/precision_margin_over_flag_all.
+Expected: precision margin of the simulated scanner over flag-everything at b=0.20 between 0.19 and 0.27; flag-everything precision within 0.03 of b in all cells.
+Falsifier: any cell's flag-everything or random-flag precision differs from b by more than 0.03, flag-everything recall below 1.0, or the b=0.20 margin falls outside [0.19, 0.27].
+Run: cargo run --locked -q -- scanfloor --seed 7 --out results/896-scanfloor.json
+Note: servers and scanners are synthetic by construction (SIMULATED); no server is contacted.

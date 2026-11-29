@@ -299,3 +299,7 @@ Model-free: on 2,000 seeded synthetic single-argument tasks per cell, a uniform 
 ### abstainfloor (iteration 714)
 
 Model-free: on 2,000 seeded synthetic tasks per cell, a constant-abstain caller scored pass@1 of 25.4% at an abstention-slice share of 25% (`results/714-abstainfloor.json`, `/floor/constant_abstain_score`); the largest deviation from the share in any cell was 0.01 (`/floor/max_abs_dev_from_share`). The per-task 5% flag rule fired on every abstention-slice task and on 0 non-abstain tasks (`/floor/flagged_non_abstain_tasks_total`). At a 5% share the overall-mix pass@1 was 4.55%, below the 5% threshold, so the overall-mix rule would not fire there while the per-task rule still does. Reproduce with `cargo run --locked -q -- abstainfloor --seed 7 --out results/714-abstainfloor.json`.
+
+### scanfloor (iteration 896)
+
+SIMULATED, model-free: on 2,000 seeded synthetic servers per cell, a simulated scanner with sensitivity 0.9 and false-positive rate 0.3 had a precision margin over flag-everything of 0.246 at a true-risk base rate of 0.20 (`results/896-scanfloor.json`, `/scanner/precision_margin_over_flag_all`), inside the pre-registered band of 0.19 to 0.27. The largest deviation of flag-everything precision from the base rate was 0.017 (`/scanner/max_flag_all_abs_dev_from_base_rate`) and flag-everything recall was 1.0 (`/scanner/min_flag_all_recall`). Reproduce with `cargo run --locked -q -- scanfloor --seed 7 --out results/896-scanfloor.json`.
