@@ -311,3 +311,7 @@ SIMULATED, model-free: on 2,000 seeded synthetic servers per cell, each silently
 ### retryconverge (iteration 923)
 
 SIMULATED, model-free: on 2,000 seeded synthetic calls per cell, each carrying 3 invalid fields, a bounded-retry caller that repairs one remaining field per retry with probability 0.50 converged within 6 retries on a fraction 0.6725 of calls (`results/923-retryconverge.json`, `/retry/cells/q0.50_R6/convergence_rate`; closed form 0.65625), inside the pre-registered band of 0.62 to 0.69. The largest deviation from the closed form across all cells was 0.01625 (`/retry/max_abs_dev_from_closed_form`). A first-error-only server converged on 0 of 2,000 calls at 2 retries and on 2,000 of 2,000 at 3 retries (`/retry/first_error_only`). Reproduce with `cargo run --locked -q -- retryconverge --seed 7 --out results/923-retryconverge.json`.
+
+### coercecheck (SIMULATED)
+
+Synthetic servers that silently coerce invalid arguments: at a per-class coercion probability of 0.20, an error-only grader credits a schema-mismatch caller with a pass@1 of 0.1941875 against 0.0 for an effect-preserving grader (`results/941-coercecheck.json`, pointer `/coercion/cells/c0.20/error_only_minus_effect_pass1`). No real server is contacted.

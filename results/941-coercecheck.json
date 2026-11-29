@@ -1,0 +1,63 @@
+{
+  "calls_per_server": 8,
+  "classes": 5,
+  "coercion": {
+    "cells": {
+      "c0.05": {
+        "abs_dev_from_c": 0.0017500000000000016,
+        "calls": 16000,
+        "coerce_probability_per_class": 0.05,
+        "effect_preserving_pass1": 0.0,
+        "error_only_credited_calls": 772,
+        "error_only_minus_effect_pass1": 0.04825,
+        "error_only_pass1": 0.04825
+      },
+      "c0.10": {
+        "abs_dev_from_c": 0.0014374999999999943,
+        "calls": 16000,
+        "coerce_probability_per_class": 0.1,
+        "effect_preserving_pass1": 0.0,
+        "error_only_credited_calls": 1623,
+        "error_only_minus_effect_pass1": 0.1014375,
+        "error_only_pass1": 0.1014375
+      },
+      "c0.20": {
+        "abs_dev_from_c": 0.005812499999999998,
+        "calls": 16000,
+        "coerce_probability_per_class": 0.2,
+        "effect_preserving_pass1": 0.0,
+        "error_only_credited_calls": 3107,
+        "error_only_minus_effect_pass1": 0.1941875,
+        "error_only_pass1": 0.1941875
+      },
+      "c0.40": {
+        "abs_dev_from_c": 0.003249999999999975,
+        "calls": 16000,
+        "coerce_probability_per_class": 0.4,
+        "effect_preserving_pass1": 0.0,
+        "error_only_credited_calls": 6452,
+        "error_only_minus_effect_pass1": 0.40325,
+        "error_only_pass1": 0.40325
+      }
+    },
+    "effect_preserving_credited_total": 0,
+    "max_abs_dev_from_c": 0.005812499999999998
+  },
+  "n_servers_per_cell": 2000,
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- coercecheck --seed 7 --out results/941-coercecheck.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T14:41:05Z",
+    "wall_s": 0.013504239
+  }
+}

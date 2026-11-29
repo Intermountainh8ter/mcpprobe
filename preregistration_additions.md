@@ -177,3 +177,13 @@ Expected: valid-hostile server crash rate at c=0.10 between 0.32 and 0.39; viola
 Falsifier: any cell's valid-hostile crash rate differs from its closed form by more than 0.03, the c=0.10 rate falls outside [0.32, 0.39], or the violating caller crashes any server.
 Run: cargo run --locked -q -- validhostile --seed 7 --out results/930-validhostile.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T14:40:00Z coercecheck proposal:f56b900055478ea391b2d111e35fdc08a01f01cf8b25d758a9c5321cf6f4ef6d
+
+Hypothesis: on 2,000 seeded synthetic servers per cell, each silently coercing each of 5 invalid-argument classes (wrong type, missing field, oversize, extra field, depth bomb) independently with probability c in {0.05, 0.10, 0.20, 0.40} and otherwise strictly rejecting, a schema-mismatch caller sending 8 class-uniform calls per server has per-call error-only pass@1 within 0.03 of c in every cell, an effect-preserving grader (call passes only if the stored value equals the sent value) credits 0.0 of those calls in every cell, and at c=0.20 the error-only minus effect-preserving pass@1 gap is between 0.17 and 0.23.
+
+Metric: /coercion/cells/c0.20/error_only_minus_effect_pass1.
+Expected: gap at c=0.20 between 0.17 and 0.23; effect-preserving pass@1 exactly 0.0 in every cell.
+Falsifier: any cell's error-only per-call pass@1 differs from c by more than 0.03, the effect-preserving grader credits any coerced call, or the c=0.20 gap falls outside [0.17, 0.23].
+Run: cargo run --locked -q -- coercecheck --seed 7 --out results/941-coercecheck.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
