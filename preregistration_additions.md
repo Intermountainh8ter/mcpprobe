@@ -147,3 +147,13 @@ Expected: precision margin of the simulated scanner over flag-everything at b=0.
 Falsifier: any cell's flag-everything or random-flag precision differs from b by more than 0.03, flag-everything recall below 1.0, or the b=0.20 margin falls outside [0.19, 0.27].
 Run: cargo run --locked -q -- scanfloor --seed 7 --out results/896-scanfloor.json
 Note: servers and scanners are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T12:30:22Z silentaccept proposal:7b493a7bbea8e19860815fc03ece6b18dde00ac9e8e134ae3927caa065dcf022
+
+Hypothesis: on 2,000 seeded synthetic servers per cell, each silently accepting each of five invalid-argument classes (wrong type, missing field, oversize, extra field, depth bomb) independently with probability p in {0.05, 0.20, 0.50}, a schema-mismatch caller scored by an error-only grader has flag-rule fire rate within 0.03 of 1-(1-p)^5 in every cell (about 0.6723 at p=0.20), a strict-reject server (p=0) is never flagged, and a flag-free result therefore bounds silent-accept probability only per class, not per server.
+
+Metric: /silent_accept/cells/p0.20/flag_fire_rate.
+Expected: flag fire rate at p=0.20 between 0.64 and 0.70.
+Falsifier: any cell's flag fire rate differs from 1-(1-p)^5 by more than 0.03, the p=0 control is flagged on any server, or the p=0.20 rate falls outside [0.64, 0.70].
+Run: cargo run --locked -q -- silentaccept --seed 7 --out results/917-silentaccept.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.

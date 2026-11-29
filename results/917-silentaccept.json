@@ -1,0 +1,62 @@
+{
+  "flag_threshold_pass_at_1": 0.05,
+  "invalid_argument_classes": [
+    "wrong_type",
+    "missing_field",
+    "oversize",
+    "extra_field",
+    "depth_bomb"
+  ],
+  "n_servers_per_cell": 2000,
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- silentaccept --seed 7 --out results/917-silentaccept.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T12:30:28Z",
+    "wall_s": 0.005594221
+  },
+  "silent_accept": {
+    "cells": {
+      "p0.00": {
+        "abs_dev_from_closed_form": 0.0,
+        "closed_form": 0.0,
+        "flag_fire_rate": 0.0,
+        "servers_flagged": 0,
+        "silent_accept_probability": 0.0
+      },
+      "p0.05": {
+        "abs_dev_from_closed_form": 0.007219062500000012,
+        "closed_form": 0.2262190625,
+        "flag_fire_rate": 0.219,
+        "servers_flagged": 438,
+        "silent_accept_probability": 0.05
+      },
+      "p0.20": {
+        "abs_dev_from_closed_form": 0.015319999999999778,
+        "closed_form": 0.6723199999999998,
+        "flag_fire_rate": 0.657,
+        "servers_flagged": 1314,
+        "silent_accept_probability": 0.2
+      },
+      "p0.50": {
+        "abs_dev_from_closed_form": 0.0007500000000000284,
+        "closed_form": 0.96875,
+        "flag_fire_rate": 0.9695,
+        "servers_flagged": 1939,
+        "silent_accept_probability": 0.5
+      }
+    },
+    "control_servers_flagged": 0,
+    "max_abs_dev_from_closed_form": 0.015319999999999778
+  },
+  "trials_per_task": 8
+}
