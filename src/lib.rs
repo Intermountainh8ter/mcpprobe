@@ -24,6 +24,7 @@ pub mod abstainfloor;
 pub mod scanfloor;
 pub mod silentaccept;
 pub mod retryconverge;
+pub mod validhostile;
 
 use serde::{Deserialize, Serialize};
 

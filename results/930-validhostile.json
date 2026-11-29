@@ -1,0 +1,54 @@
+{
+  "calls_per_caller": 8,
+  "classes": 5,
+  "n_servers_per_cell": 2000,
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- validhostile --seed 7 --out results/930-validhostile.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T13:45:09Z",
+    "wall_s": 0.020747734
+  },
+  "two_class": {
+    "cells": {
+      "c0.05": {
+        "abs_dev_from_closed_form": 0.00569543967999997,
+        "closed_form": 0.19169543967999997,
+        "crash_probability_per_class": 0.05,
+        "valid_hostile_server_crash_rate": 0.186,
+        "valid_hostile_servers_crashed": 372,
+        "violating_server_crash_rate": 0.0,
+        "violating_servers_crashed": 0
+      },
+      "c0.10": {
+        "abs_dev_from_closed_form": 0.014742593279999994,
+        "closed_form": 0.35324259328,
+        "crash_probability_per_class": 0.1,
+        "valid_hostile_server_crash_rate": 0.3385,
+        "valid_hostile_servers_crashed": 677,
+        "violating_server_crash_rate": 0.0,
+        "violating_servers_crashed": 0
+      },
+      "c0.20": {
+        "abs_dev_from_closed_form": 0.0018729011199998258,
+        "closed_form": 0.6001270988800002,
+        "crash_probability_per_class": 0.2,
+        "valid_hostile_server_crash_rate": 0.602,
+        "valid_hostile_servers_crashed": 1204,
+        "violating_server_crash_rate": 0.0,
+        "violating_servers_crashed": 0
+      }
+    },
+    "max_abs_dev_from_closed_form": 0.014742593279999994,
+    "violating_servers_crashed_total": 0
+  }
+}

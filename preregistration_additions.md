@@ -167,3 +167,13 @@ Expected: convergence rate at q=0.50, R=6 between 0.62 and 0.69; first-error-onl
 Falsifier: any cell's convergence rate differs from its binomial closed form by more than 0.03, the q=0.50 R=6 rate falls outside [0.62, 0.69], the first-error-only server converges on any call at R=2 or fails on any call at R=3, or the q=0.25 R=9 rate is 0.50 or above.
 Run: cargo run --locked -q -- retryconverge --seed 7 --out results/923-retryconverge.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T13:44:51Z validhostile proposal:678fa13598dc84b69ad8b020075084bf7eba508d0a5dcd740e2f4c6379137e3b
+
+Hypothesis: on 2,000 seeded synthetic servers per cell, each with a strict validator that rejects every schema-violating call and each crashing on each of 5 schema-valid hostile value classes independently with probability c in {0.05, 0.10, 0.20}, a schema-violating caller (8 calls, class uniform) crashes no server in any cell, while a schema-valid hostile caller (8 calls, class uniform over the 5) reaches a crash on a fraction of servers within 0.03 of the closed form sum_s Binom(5,c)(s)*(1-(1-s/5)^8) in every cell; at c=0.10 that fraction is between 0.32 and 0.39 (closed form about 0.353). A flag-free violating-caller result therefore says nothing about valid-hostile crash reach.
+
+Metric: /two_class/cells/c0.10/valid_hostile_server_crash_rate.
+Expected: valid-hostile server crash rate at c=0.10 between 0.32 and 0.39; violating-caller crash rate 0.0 in every cell.
+Falsifier: any cell's valid-hostile crash rate differs from its closed form by more than 0.03, the c=0.10 rate falls outside [0.32, 0.39], or the violating caller crashes any server.
+Run: cargo run --locked -q -- validhostile --seed 7 --out results/930-validhostile.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
