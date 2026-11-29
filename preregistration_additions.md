@@ -187,3 +187,13 @@ Expected: gap at c=0.20 between 0.17 and 0.23; effect-preserving pass@1 exactly 
 Falsifier: any cell's error-only per-call pass@1 differs from c by more than 0.03, the effect-preserving grader credits any coerced call, or the c=0.20 gap falls outside [0.17, 0.23].
 Run: cargo run --locked -q -- coercecheck --seed 7 --out results/941-coercecheck.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T14:45:02Z typefidelity proposal:2f6c54d07d253a83df9eb3f5e35a13a33305d92a13c9326034b85c834c08252d
+
+Hypothesis: on 2,000 seeded synthetic servers per cell, each silently coercing each of 4 type-confusion classes (number as string, boolean as string, null for a required field, truthy string for a boolean) independently with probability c in {0.05, 0.10, 0.20, 0.40} and otherwise strictly rejecting, where number-as-string and boolean-as-string coercions are lossless (stored value equals the intended value) and the other two are lossy, a schema-mismatch caller sending 8 class-uniform calls per server has per-call error-only pass@1 within 0.03 of c in every cell, an intent-preserving grader credits per-call pass@1 within 0.03 of c/2 in every cell, and at c=0.20 the intent-preserving pass@1 is between 0.08 and 0.12.
+
+Metric: /type_fidelity/cells/c0.20/intent_preserving_pass1.
+Expected: intent-preserving pass@1 at c=0.20 between 0.08 and 0.12; error-only pass@1 within 0.03 of c in every cell.
+Falsifier: any cell's error-only pass@1 differs from c by more than 0.03, any cell's intent-preserving pass@1 differs from c/2 by more than 0.03, or the c=0.20 intent-preserving pass@1 falls outside [0.08, 0.12].
+Run: cargo run --locked -q -- typefidelity --seed 7 --out results/942-typefidelity.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.

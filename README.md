@@ -315,3 +315,8 @@ SIMULATED, model-free: on 2,000 seeded synthetic calls per cell, each carrying 3
 ### coercecheck (SIMULATED)
 
 Synthetic servers that silently coerce invalid arguments: at a per-class coercion probability of 0.20, an error-only grader credits a schema-mismatch caller with a pass@1 of 0.1941875 against 0.0 for an effect-preserving grader (`results/941-coercecheck.json`, pointer `/coercion/cells/c0.20/error_only_minus_effect_pass1`). No real server is contacted.
+
+### typefidelity (SIMULATED)
+
+Synthetic servers that silently coerce four type-confusion classes, two of them lossily: at a per-class coercion probability of 0.20, an error-only grader credits a schema-mismatch caller with a pass@1 of 0.19875 and an intent-preserving grader with 0.1015 (`results/942-typefidelity.json`, pointer `/type_fidelity/cells/c0.20/intent_preserving_pass1`). The largest deviation of the error-only pass@1 from c is 0.01606249999999998 (`/type_fidelity/max_error_only_abs_dev_from_c`). No real server is contacted.
+

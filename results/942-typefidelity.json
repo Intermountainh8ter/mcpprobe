@@ -1,0 +1,71 @@
+{
+  "calls_per_server": 8,
+  "classes": 4,
+  "n_servers_per_cell": 2000,
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- typefidelity --seed 7 --out results/942-typefidelity.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T14:45:08Z",
+    "wall_s": 0.015682422
+  },
+  "type_fidelity": {
+    "cells": {
+      "c0.05": {
+        "calls": 16000,
+        "coerce_probability_per_class": 0.05,
+        "error_only_abs_dev_from_c": 0.0017499999999999946,
+        "error_only_credited_calls": 828,
+        "error_only_pass1": 0.05175,
+        "intent_abs_dev_from_half_c": 0.0031874999999999994,
+        "intent_preserving_credited_calls": 451,
+        "intent_preserving_pass1": 0.0281875,
+        "lossy_share_of_error_only_credit": 0.4553140096618358
+      },
+      "c0.10": {
+        "calls": 16000,
+        "coerce_probability_per_class": 0.1,
+        "error_only_abs_dev_from_c": 0.0031875000000000098,
+        "error_only_credited_calls": 1549,
+        "error_only_pass1": 0.0968125,
+        "intent_abs_dev_from_half_c": 0.0030000000000000027,
+        "intent_preserving_credited_calls": 752,
+        "intent_preserving_pass1": 0.047,
+        "lossy_share_of_error_only_credit": 0.5145255003227889
+      },
+      "c0.20": {
+        "calls": 16000,
+        "coerce_probability_per_class": 0.2,
+        "error_only_abs_dev_from_c": 0.0012500000000000011,
+        "error_only_credited_calls": 3180,
+        "error_only_pass1": 0.19875,
+        "intent_abs_dev_from_half_c": 0.0015000000000000013,
+        "intent_preserving_credited_calls": 1624,
+        "intent_preserving_pass1": 0.1015,
+        "lossy_share_of_error_only_credit": 0.48930817610062893
+      },
+      "c0.40": {
+        "calls": 16000,
+        "coerce_probability_per_class": 0.4,
+        "error_only_abs_dev_from_c": 0.01606249999999998,
+        "error_only_credited_calls": 6657,
+        "error_only_pass1": 0.4160625,
+        "intent_abs_dev_from_half_c": 0.0061249999999999916,
+        "intent_preserving_credited_calls": 3298,
+        "intent_preserving_pass1": 0.206125,
+        "lossy_share_of_error_only_credit": 0.5045816433829052
+      }
+    },
+    "max_error_only_abs_dev_from_c": 0.01606249999999998,
+    "max_intent_abs_dev_from_half_c": 0.0061249999999999916
+  }
+}
