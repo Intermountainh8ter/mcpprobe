@@ -23,6 +23,7 @@ pub mod flagsweep;
 pub mod abstainfloor;
 pub mod scanfloor;
 pub mod silentaccept;
+pub mod retryconverge;
 
 use serde::{Deserialize, Serialize};
 

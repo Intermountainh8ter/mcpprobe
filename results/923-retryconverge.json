@@ -1,0 +1,109 @@
+{
+  "invalid_fields_per_call": 3,
+  "n_calls_per_cell": 2000,
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- retryconverge --seed 7 --out results/923-retryconverge.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T13:05:10Z",
+    "wall_s": 0.004541414
+  },
+  "retry": {
+    "cells": {
+      "q0.25_R3": {
+        "abs_dev_from_closed_form": 0.0008750000000000008,
+        "calls_converged": 33,
+        "closed_form": 0.015625,
+        "convergence_rate": 0.0165,
+        "repair_probability": 0.25,
+        "retry_budget": 3
+      },
+      "q0.25_R6": {
+        "abs_dev_from_closed_form": 0.0059335937499999936,
+        "calls_converged": 327,
+        "closed_form": 0.16943359375,
+        "convergence_rate": 0.1635,
+        "repair_probability": 0.25,
+        "retry_budget": 6
+      },
+      "q0.25_R9": {
+        "abs_dev_from_closed_form": 0.015822509765624992,
+        "calls_converged": 767,
+        "closed_form": 0.399322509765625,
+        "convergence_rate": 0.3835,
+        "repair_probability": 0.25,
+        "retry_budget": 9
+      },
+      "q0.50_R3": {
+        "abs_dev_from_closed_form": 0.007500000000000007,
+        "calls_converged": 235,
+        "closed_form": 0.125,
+        "convergence_rate": 0.1175,
+        "repair_probability": 0.5,
+        "retry_budget": 3
+      },
+      "q0.50_R6": {
+        "abs_dev_from_closed_form": 0.016249999999999987,
+        "calls_converged": 1345,
+        "closed_form": 0.65625,
+        "convergence_rate": 0.6725,
+        "repair_probability": 0.5,
+        "retry_budget": 6
+      },
+      "q0.50_R9": {
+        "abs_dev_from_closed_form": 0.010343749999999985,
+        "calls_converged": 1841,
+        "closed_form": 0.91015625,
+        "convergence_rate": 0.9205,
+        "repair_probability": 0.5,
+        "retry_budget": 9
+      },
+      "q0.75_R3": {
+        "abs_dev_from_closed_form": 0.009124999999999994,
+        "calls_converged": 862,
+        "closed_form": 0.421875,
+        "convergence_rate": 0.431,
+        "repair_probability": 0.75,
+        "retry_budget": 3
+      },
+      "q0.75_R6": {
+        "abs_dev_from_closed_form": 0.0009023437499999787,
+        "calls_converged": 1923,
+        "closed_form": 0.96240234375,
+        "convergence_rate": 0.9615,
+        "repair_probability": 0.75,
+        "retry_budget": 6
+      },
+      "q0.75_R9": {
+        "abs_dev_from_closed_form": 0.0011572265624999467,
+        "calls_converged": 1995,
+        "closed_form": 0.9986572265625,
+        "convergence_rate": 0.9975,
+        "repair_probability": 0.75,
+        "retry_budget": 9
+      }
+    },
+    "first_error_only": {
+      "R2": {
+        "calls_converged": 0,
+        "convergence_rate": 0.0,
+        "retry_budget": 2
+      },
+      "R3": {
+        "calls_converged": 2000,
+        "convergence_rate": 1.0,
+        "retry_budget": 3
+      }
+    },
+    "max_abs_dev_from_closed_form": 0.016249999999999987
+  }
+}

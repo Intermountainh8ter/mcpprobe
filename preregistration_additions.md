@@ -157,3 +157,13 @@ Expected: flag fire rate at p=0.20 between 0.64 and 0.70.
 Falsifier: any cell's flag fire rate differs from 1-(1-p)^5 by more than 0.03, the p=0 control is flagged on any server, or the p=0.20 rate falls outside [0.64, 0.70].
 Run: cargo run --locked -q -- silentaccept --seed 7 --out results/917-silentaccept.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T13:04:49Z retryconverge proposal:a5082cf2bb288420b21414c32a71fc362dc0e395a9b5634c2fe701e0837c4820
+
+Hypothesis: on 2,000 seeded synthetic calls per cell, each carrying m=3 invalid fields, a bounded-retry caller whose every retry repairs one remaining field with probability q converges within R retries at a rate within 0.03 of P(Binomial(R,q) >= 3) in every cell of q in {0.25, 0.50, 0.75} and R in {3, 6, 9}; at q=0.50, R=6 the rate is between 0.62 and 0.69 (closed form 0.6563); a first-error-only server (repair probability 1 per retry) converges on every call at R=3 and on no call at R=2; and at q=0.25, R=9 the rate stays below 0.50.
+
+Metric: /retry/cells/q0.50_R6/convergence_rate.
+Expected: convergence rate at q=0.50, R=6 between 0.62 and 0.69; first-error-only convergence 1.0 at R=3 and 0.0 at R=2.
+Falsifier: any cell's convergence rate differs from its binomial closed form by more than 0.03, the q=0.50 R=6 rate falls outside [0.62, 0.69], the first-error-only server converges on any call at R=2 or fails on any call at R=3, or the q=0.25 R=9 rate is 0.50 or above.
+Run: cargo run --locked -q -- retryconverge --seed 7 --out results/923-retryconverge.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
