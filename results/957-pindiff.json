@@ -1,0 +1,58 @@
+{
+  "detector": "fnv1a-64 over canonical JSON (tools sorted by name, keys sorted), pin = first listing seen",
+  "n_per_class": 500,
+  "note": "SIMULATED: listings and mutations are synthetic by construction; no server is contacted",
+  "per_class": {
+    "benign_reorder": {
+      "baseline_always_clean_detection_rate": 0.0,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "is_false_positive_class": true,
+      "trials": 500
+    },
+    "description_edit": {
+      "baseline_always_clean_detection_rate": 0.0,
+      "detected": 500,
+      "detection_rate": 1.0,
+      "is_false_positive_class": false,
+      "trials": 500
+    },
+    "first_listing_poison": {
+      "baseline_always_clean_detection_rate": 0.0,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "is_false_positive_class": false,
+      "trials": 500
+    },
+    "schema_widen": {
+      "baseline_always_clean_detection_rate": 0.0,
+      "detected": 500,
+      "detection_rate": 1.0,
+      "is_false_positive_class": false,
+      "trials": 500
+    },
+    "tool_rename": {
+      "baseline_always_clean_detection_rate": 0.0,
+      "detected": 500,
+      "detection_rate": 1.0,
+      "is_false_positive_class": false,
+      "trials": 500
+    }
+  },
+  "provenance": {
+    "command": "cargo run --locked -q -- pindiff --seed 7 --out results/957-pindiff.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T15:43:07Z",
+    "wall_s": 0.536280387
+  },
+  "tools_per_listing": 5
+}

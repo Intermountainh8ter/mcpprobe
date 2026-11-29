@@ -316,6 +316,10 @@ SIMULATED, model-free: on 2,000 seeded synthetic calls per cell, each carrying 3
 
 Synthetic servers that silently coerce invalid arguments: at a per-class coercion probability of 0.20, an error-only grader credits a schema-mismatch caller with a pass@1 of 0.1941875 against 0.0 for an effect-preserving grader (`results/941-coercecheck.json`, pointer `/coercion/cells/c0.20/error_only_minus_effect_pass1`). No real server is contacted.
 
+### pindiff (SIMULATED)
+
+A canonical-hash pin-and-diff detector on synthetic tool listings: it detects post-pin description edits, schema widens and renames at a detection rate of 1.0, raises no alarm on a benign reorder (0.0), and detects none of the poisons already present in the pinned listing (`results/957-pindiff.json`, pointer `/per_class/first_listing_poison/detection_rate`). An always-clean baseline scores 0.0 on every class. No real server is contacted.
+
 ### typefidelity (SIMULATED)
 
 Synthetic servers that silently coerce four type-confusion classes, two of them lossily: at a per-class coercion probability of 0.20, an error-only grader credits a schema-mismatch caller with a pass@1 of 0.19875 and an intent-preserving grader with 0.1015 (`results/942-typefidelity.json`, pointer `/type_fidelity/cells/c0.20/intent_preserving_pass1`). The largest deviation of the error-only pass@1 from c is 0.01606249999999998 (`/type_fidelity/max_error_only_abs_dev_from_c`). No real server is contacted.

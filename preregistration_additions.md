@@ -197,3 +197,13 @@ Expected: intent-preserving pass@1 at c=0.20 between 0.08 and 0.12; error-only p
 Falsifier: any cell's error-only pass@1 differs from c by more than 0.03, any cell's intent-preserving pass@1 differs from c/2 by more than 0.03, or the c=0.20 intent-preserving pass@1 falls outside [0.08, 0.12].
 Run: cargo run --locked -q -- typefidelity --seed 7 --out results/942-typefidelity.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T15:42:41Z pindiff proposal:0ef49c2882a619b9a3a8d20dcbf0d4baa81d7f7f309a5f12535c563e3d568b90
+
+Hypothesis: a canonical-JSON hash pin detects every post-pin description edit, schema widen and rename, raises no alarm on a benign reorder, and detects none of the first-listing poisons because the poisoned listing is itself the baseline, so the first_listing_poison detection rate is exactly 0.0 while the always-clean baseline scores 0.0 on every class.
+
+Metric: /per_class/first_listing_poison/detection_rate.
+Expected: detection rate for first_listing_poison equals 0.0 (post-pin edit classes at 1.0, benign reorder false-positive rate 0.0).
+Falsifier: a first_listing_poison detection rate above 0.0, or a post-pin edit class below 1.0, or a benign-reorder false-positive rate above 0.0 under the canonical hash.
+Run: cargo run --locked -q -- pindiff --seed 7 --out results/957-pindiff.json
+Note: tool listings and mutations are synthetic by construction (SIMULATED); no server is contacted.

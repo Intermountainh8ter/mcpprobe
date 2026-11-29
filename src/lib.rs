@@ -27,6 +27,7 @@ pub mod retryconverge;
 pub mod validhostile;
 pub mod coercecheck;
 pub mod typefidelity;
+pub mod pindiff;
 
 use serde::{Deserialize, Serialize};
 
