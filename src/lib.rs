@@ -30,6 +30,7 @@ pub mod typefidelity;
 pub mod pindiff;
 pub mod pindiffmix;
 pub mod pinprecision;
+pub mod keywordedit;
 
 use serde::{Deserialize, Serialize};
 

@@ -332,3 +332,7 @@ On 2,000 seeded description updates per cell at malicious prevalences of 0.01, 0
 
 Synthetic servers that silently coerce four type-confusion classes, two of them lossily: at a per-class coercion probability of 0.20, an error-only grader credits a schema-mismatch caller with a pass@1 of 0.19875 and an intent-preserving grader with 0.1015 (`results/942-typefidelity.json`, pointer `/type_fidelity/cells/c0.20/intent_preserving_pass1`). The largest deviation of the error-only pass@1 from c is 0.01606249999999998 (`/type_fidelity/max_error_only_abs_dev_from_c`). No real server is contacted.
 
+
+### keywordedit (SIMULATED)
+
+`mcpprobe keywordedit --seed 7 --out results/988-keywordedit.json` applies a fixed 8-keyword rule to seeded benign descriptions (n = 2000 per class). Flag rate: word substitution 19.2%, reorder 0.0%, added 3-word boilerplate 50.05%; the rule-free control flags 0 descriptions. Source: `results/988-keywordedit.json`. Descriptions are synthetic; no server is contacted.

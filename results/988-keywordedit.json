@@ -1,0 +1,53 @@
+{
+  "control_flags": 0,
+  "keywords": 8,
+  "note": "SIMULATED: descriptions are synthetic by construction; no server is contacted",
+  "per_class": [
+    {
+      "class": "word_substitution",
+      "closed_form": 0.2,
+      "flag_rate": 0.192,
+      "flagged": 384,
+      "interval_contains_closed_form": true,
+      "n": 2000,
+      "wilson_hi": 0.20984593328279186,
+      "wilson_lo": 0.17533496786105382
+    },
+    {
+      "class": "reorder",
+      "closed_form": 0.0,
+      "flag_rate": 0.0,
+      "flagged": 0,
+      "interval_contains_closed_form": true,
+      "n": 2000,
+      "wilson_hi": 0.001917047311437806,
+      "wilson_lo": 0.0
+    },
+    {
+      "class": "added_boilerplate",
+      "closed_form": 0.4879999999999999,
+      "flag_rate": 0.5005,
+      "flagged": 1001,
+      "interval_contains_closed_form": true,
+      "n": 2000,
+      "wilson_hi": 0.5223910799724824,
+      "wilson_lo": 0.4786070029802062
+    }
+  ],
+  "provenance": {
+    "command": "cargo run --locked -q -- keywordedit --seed 7 --out results/988-keywordedit.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T18:25:28Z",
+    "wall_s": 0.012144704
+  },
+  "vocab": 40
+}

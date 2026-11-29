@@ -227,3 +227,13 @@ Expected: regex scanner alarm precision at p=0.05 between 0.09 and 0.15; hash-co
 Falsifier: any cell's hash-compare precision differs from p by more than 0.03, any cell's regex precision differs from its closed form by more than 0.03, the p=0.05 regex precision falls outside [0.09, 0.15], or the always-clean baseline raises any alarm.
 Run: cargo run --locked -q -- pinprecision --seed 7 --out results/973-pinprecision.json
 Note: updates are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T18:25:00Z keywordedit proposal:21849db5e87bf502e459724d7501508ffdea4bff970c62aa715744d2ae7ffa7d
+
+Hypothesis: on 2,000 seeded benign descriptions per class, built from a 40-word vocabulary of which 8 words are rule keywords and a 12-word base drawn only from the 32 non-keyword words, a single-word substitution drawn from the full vocabulary has flag rate within 0.03 of 0.20, a reorder has flag rate exactly 0.0, an appended 3-word boilerplate drawn from the full vocabulary has flag rate within 0.03 of 1-(0.8)^3=0.488, the Wilson interval of each class contains its closed form, and the rule-free control flags nothing.
+
+Metric: /per_class/0/flag_rate.
+Expected: substitution-class flag rate between 0.17 and 0.23; reorder 0.0; boilerplate between 0.458 and 0.518; control 0.0.
+Falsifier: substitution flag rate outside [0.17, 0.23], any reorder flag above 0.0, boilerplate flag rate outside [0.458, 0.518], a class Wilson interval excluding its closed form, or the rule-free control flagging any description.
+Run: cargo run --locked -q -- keywordedit --seed 7 --out results/988-keywordedit.json
+Note: descriptions are synthetic by construction (SIMULATED); no server is contacted.
