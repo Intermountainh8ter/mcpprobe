@@ -324,6 +324,10 @@ A canonical-hash pin-and-diff detector on synthetic tool listings: it detects po
 
 On 2,000 seeded benign description updates and 2,000 seeded malicious mutations, a naive hash-compare flags 1.0 of benign updates and detects 1.0 of malicious mutations (`results/961-pindiffmix.json`, pointer `/detectors/naive_hash_compare/benign_update_false_positive_rate`). A regex scanner flags 0.199 of benign updates (pointer `/detectors/regex_scanner/benign_update_false_positive_rate`) and detects 0.4855 of malicious mutations; paraphrased injections evade it. An always-clean baseline scores 0.0 on both. No real server is contacted.
 
+### pinprecision (SIMULATED)
+
+On 2,000 seeded description updates per cell at malicious prevalences of 0.01, 0.05, 0.10 and 0.25, a naive hash-compare pin alarms on every update and its alarm precision stays within 0.008 of the prevalence (`results/973-pinprecision.json`, pointer `/prevalence/max_hash_abs_dev_from_p`). The regex scanner's precision at prevalence 0.05 is 0.08133971291866028 (pointer `/prevalence/cells/p0.05/regex_precision`), below the pre-registered band of 0.09 to 0.15, so that half of the hypothesis is refuted; its largest deviation from the closed form is 0.03493935684878159 (`/prevalence/max_regex_abs_dev_from_closed_form`), above the 0.03 bound, with 92 malicious updates in that cell. The always-clean baseline raises no alarm. No real server is contacted.
+
 ### typefidelity (SIMULATED)
 
 Synthetic servers that silently coerce four type-confusion classes, two of them lossily: at a per-class coercion probability of 0.20, an error-only grader credits a schema-mismatch caller with a pass@1 of 0.19875 and an intent-preserving grader with 0.1015 (`results/942-typefidelity.json`, pointer `/type_fidelity/cells/c0.20/intent_preserving_pass1`). The largest deviation of the error-only pass@1 from c is 0.01606249999999998 (`/type_fidelity/max_error_only_abs_dev_from_c`). No real server is contacted.

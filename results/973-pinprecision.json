@@ -1,0 +1,69 @@
+{
+  "note": "SIMULATED: updates are synthetic by construction; no server is contacted",
+  "prevalence": {
+    "always_clean_total_alarms": 0,
+    "cells": {
+      "p0.01": {
+        "always_clean_alarms": 0,
+        "hash_alarms": 2000,
+        "hash_precision": 0.0125,
+        "n_malicious": 25,
+        "n_updates": 2000,
+        "prevalence": 0.01,
+        "regex_alarms": 404,
+        "regex_closed_form": 0.02463054187192118,
+        "regex_precision": 0.0297029702970297
+      },
+      "p0.05": {
+        "always_clean_alarms": 0,
+        "hash_alarms": 2000,
+        "hash_precision": 0.046,
+        "n_malicious": 92,
+        "n_updates": 2000,
+        "prevalence": 0.05,
+        "regex_alarms": 418,
+        "regex_closed_form": 0.11627906976744187,
+        "regex_precision": 0.08133971291866028
+      },
+      "p0.10": {
+        "always_clean_alarms": 0,
+        "hash_alarms": 2000,
+        "hash_precision": 0.108,
+        "n_malicious": 216,
+        "n_updates": 2000,
+        "prevalence": 0.1,
+        "regex_alarms": 474,
+        "regex_closed_form": 0.21739130434782605,
+        "regex_precision": 0.23628691983122363
+      },
+      "p0.25": {
+        "always_clean_alarms": 0,
+        "hash_alarms": 2000,
+        "hash_precision": 0.243,
+        "n_malicious": 486,
+        "n_updates": 2000,
+        "prevalence": 0.25,
+        "regex_alarms": 568,
+        "regex_closed_form": 0.45454545454545453,
+        "regex_precision": 0.44190140845070425
+      }
+    },
+    "max_hash_abs_dev_from_p": 0.007999999999999993,
+    "max_regex_abs_dev_from_closed_form": 0.03493935684878159
+  },
+  "provenance": {
+    "command": "cargo run --locked -q -- pinprecision --seed 7 --out results/973-pinprecision.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T17:08:42Z",
+    "wall_s": 0.043822459
+  }
+}

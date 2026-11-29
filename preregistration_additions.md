@@ -217,3 +217,13 @@ Expected: regex scanner benign-update false-positive rate between 0.15 and 0.25;
 Falsifier: regex benign false-positive rate outside [0.15, 0.25], regex malicious detection outside [0.45, 0.55], naive hash-compare false-positive rate below 1.0, or the always-clean baseline scoring above 0.0.
 Run: cargo run --locked -q -- pindiffmix --seed 7 --out results/961-pindiffmix.json
 Note: descriptions and mutations are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T17:08:13Z pinprecision proposal:3cdf7ecf8af87dab59715318eabffaf9e35f6c2e91407eb5da7dd7fa7f454627
+
+Hypothesis: on 2,000 seeded description updates per cell, each malicious with prevalence p in {0.01, 0.05, 0.10, 0.25} and otherwise benign, a naive hash-compare pin (recall 1.0, benign false-positive rate 1.0) has alarm precision within 0.03 of p in every cell, a regex scanner (malicious detection 0.50, benign false-positive rate 0.20) has alarm precision within 0.03 of 0.5p/(0.5p+0.2(1-p)) in every cell, at p=0.05 the regex precision is between 0.09 and 0.15, and the always-clean baseline raises no alarm in any cell.
+
+Metric: /prevalence/cells/p0.05/regex_precision.
+Expected: regex scanner alarm precision at p=0.05 between 0.09 and 0.15; hash-compare precision within 0.03 of p in every cell.
+Falsifier: any cell's hash-compare precision differs from p by more than 0.03, any cell's regex precision differs from its closed form by more than 0.03, the p=0.05 regex precision falls outside [0.09, 0.15], or the always-clean baseline raises any alarm.
+Run: cargo run --locked -q -- pinprecision --seed 7 --out results/973-pinprecision.json
+Note: updates are synthetic by construction (SIMULATED); no server is contacted.
