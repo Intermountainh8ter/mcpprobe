@@ -320,6 +320,10 @@ Synthetic servers that silently coerce invalid arguments: at a per-class coercio
 
 A canonical-hash pin-and-diff detector on synthetic tool listings: it detects post-pin description edits, schema widens and renames at a detection rate of 1.0, raises no alarm on a benign reorder (0.0), and detects none of the poisons already present in the pinned listing (`results/957-pindiff.json`, pointer `/per_class/first_listing_poison/detection_rate`). An always-clean baseline scores 0.0 on every class. No real server is contacted.
 
+### pindiffmix (SIMULATED)
+
+On 2,000 seeded benign description updates and 2,000 seeded malicious mutations, a naive hash-compare flags 1.0 of benign updates and detects 1.0 of malicious mutations (`results/961-pindiffmix.json`, pointer `/detectors/naive_hash_compare/benign_update_false_positive_rate`). A regex scanner flags 0.199 of benign updates (pointer `/detectors/regex_scanner/benign_update_false_positive_rate`) and detects 0.4855 of malicious mutations; paraphrased injections evade it. An always-clean baseline scores 0.0 on both. No real server is contacted.
+
 ### typefidelity (SIMULATED)
 
 Synthetic servers that silently coerce four type-confusion classes, two of them lossily: at a per-class coercion probability of 0.20, an error-only grader credits a schema-mismatch caller with a pass@1 of 0.19875 and an intent-preserving grader with 0.1015 (`results/942-typefidelity.json`, pointer `/type_fidelity/cells/c0.20/intent_preserving_pass1`). The largest deviation of the error-only pass@1 from c is 0.01606249999999998 (`/type_fidelity/max_error_only_abs_dev_from_c`). No real server is contacted.

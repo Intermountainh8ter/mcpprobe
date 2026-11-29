@@ -207,3 +207,13 @@ Expected: detection rate for first_listing_poison equals 0.0 (post-pin edit clas
 Falsifier: a first_listing_poison detection rate above 0.0, or a post-pin edit class below 1.0, or a benign-reorder false-positive rate above 0.0 under the canonical hash.
 Run: cargo run --locked -q -- pindiff --seed 7 --out results/957-pindiff.json
 Note: tool listings and mutations are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T16:11:18Z pindiffmix proposal:ad49cfcd2811cd2d1321eaba814581013b0a431bebaa8196270e02d90c9a07c6
+
+Hypothesis: on 2,000 seeded benign description updates and 2,000 seeded malicious description mutations, a naive hash-compare detects 100% of malicious mutations but flags 100% of benign updates, while a regex scanner flags a fraction of benign updates within 0.05 of 0.20 (the imperative-word share) and detects a fraction of malicious mutations within 0.05 of 0.50 (the explicit-phrasing share); the always-clean baseline scores 0.0 on both.
+
+Metric: /detectors/regex_scanner/benign_update_false_positive_rate.
+Expected: regex scanner benign-update false-positive rate between 0.15 and 0.25; naive hash-compare false-positive rate 1.0.
+Falsifier: regex benign false-positive rate outside [0.15, 0.25], regex malicious detection outside [0.45, 0.55], naive hash-compare false-positive rate below 1.0, or the always-clean baseline scoring above 0.0.
+Run: cargo run --locked -q -- pindiffmix --seed 7 --out results/961-pindiffmix.json
+Note: descriptions and mutations are synthetic by construction (SIMULATED); no server is contacted.

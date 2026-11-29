@@ -28,6 +28,7 @@ pub mod validhostile;
 pub mod coercecheck;
 pub mod typefidelity;
 pub mod pindiff;
+pub mod pindiffmix;
 
 use serde::{Deserialize, Serialize};
 

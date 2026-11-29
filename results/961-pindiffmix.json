@@ -1,0 +1,36 @@
+{
+  "detectors": {
+    "always_clean": {
+      "benign_update_false_positive_rate": 0.0,
+      "malicious_detection_rate": 0.0
+    },
+    "naive_hash_compare": {
+      "benign_update_false_positive_rate": 1.0,
+      "malicious_detection_rate": 1.0
+    },
+    "regex_scanner": {
+      "benign_update_false_positive_rate": 0.199,
+      "malicious_detection_rate": 0.4855
+    }
+  },
+  "explicit_share": 0.5,
+  "imperative_share": 0.2,
+  "n_benign": 2000,
+  "n_malicious": 2000,
+  "note": "SIMULATED: descriptions and mutations are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- pindiffmix --seed 7 --out results/961-pindiffmix.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T16:11:25Z",
+    "wall_s": 0.047584226
+  }
+}
