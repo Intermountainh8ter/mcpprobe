@@ -336,3 +336,7 @@ Synthetic servers that silently coerce four type-confusion classes, two of them 
 ### keywordedit (SIMULATED)
 
 `mcpprobe keywordedit --seed 7 --out results/988-keywordedit.json` applies a fixed 8-keyword rule to seeded benign descriptions (n = 2000 per class). Flag rate: word substitution 19.2%, reorder 0.0%, added 3-word boilerplate 50.05%; the rule-free control flags 0 descriptions. Source: `results/988-keywordedit.json`. Descriptions are synthetic; no server is contacted.
+
+### emptyfloor (SIMULATED)
+
+`mcpprobe emptyfloor --seed 7 --out results/1036-emptyfloor.json` sweeps the share q of tools with no required argument (2000 servers of 8 tools per cell) against a required-field-validating server. Empty-argument caller accepted-call rate: 0.0978125 at q = 0.1, 0.249375 at q = 0.25, 0.49575 at q = 0.5; the schema-valid random caller's rate is 1.0 and the type-violating caller's rate is 0.0 in every cell. Source: `results/1036-emptyfloor.json`. Servers are synthetic; no server is contacted.

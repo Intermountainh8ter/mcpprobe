@@ -237,3 +237,13 @@ Expected: substitution-class flag rate between 0.17 and 0.23; reorder 0.0; boile
 Falsifier: substitution flag rate outside [0.17, 0.23], any reorder flag above 0.0, boilerplate flag rate outside [0.458, 0.518], a class Wilson interval excluding its closed form, or the rule-free control flagging any description.
 Run: cargo run --locked -q -- keywordedit --seed 7 --out results/988-keywordedit.json
 Note: descriptions are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-11-29T22:36:35Z emptyfloor proposal:72b9277224280c8adf3977747c71b3f1c04ef803fcf9cfffcd97ee8e879ec57e
+
+Hypothesis: on 2,000 seeded synthetic servers per cell, each with 8 tools that independently declare zero required arguments with probability q in {0.0, 0.1, 0.25, 0.5}, and otherwise 1 to 3 required arguments, a server that validates required fields accepts an empty-argument call exactly on the zero-required tools, so the empty caller's accepted-call rate is within 0.02 of q in every cell, the schema-valid random caller's rate is 1.0 in every cell, and the type-violating caller's rate is 0.0 in every cell with a validating server.
+
+Metric: /cells/q0.25/empty_caller_accept_rate.
+Expected: empty_caller_accept_rate at q=0.25 lies in [0.23, 0.27] and within 0.02 of the closed form recorded in the same file.
+Falsifier: any cell where the empty caller's accepted-call rate differs from q by more than 0.02, the schema-valid random caller's rate is below 0.99, or the type-violating caller's rate exceeds 0.01.
+Run: cargo run --locked -q -- emptyfloor --seed 7 --out results/1036-emptyfloor.json
+Note: servers are synthetic by construction (SIMULATED); no server is contacted.

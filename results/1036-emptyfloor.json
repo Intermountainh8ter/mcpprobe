@@ -1,0 +1,57 @@
+{
+  "cells": {
+    "q0.0": {
+      "empty_caller_accept_rate": 0.0,
+      "empty_caller_closed_form": 0.0,
+      "q": 0.0,
+      "servers": 2000,
+      "tool_calls_per_caller": 16000,
+      "type_violating_accept_rate": 0.0,
+      "valid_random_accept_rate": 1.0
+    },
+    "q0.1": {
+      "empty_caller_accept_rate": 0.0978125,
+      "empty_caller_closed_form": 0.1,
+      "q": 0.1,
+      "servers": 2000,
+      "tool_calls_per_caller": 16000,
+      "type_violating_accept_rate": 0.0,
+      "valid_random_accept_rate": 1.0
+    },
+    "q0.25": {
+      "empty_caller_accept_rate": 0.249375,
+      "empty_caller_closed_form": 0.25,
+      "q": 0.25,
+      "servers": 2000,
+      "tool_calls_per_caller": 16000,
+      "type_violating_accept_rate": 0.0,
+      "valid_random_accept_rate": 1.0
+    },
+    "q0.5": {
+      "empty_caller_accept_rate": 0.49575,
+      "empty_caller_closed_form": 0.5,
+      "q": 0.5,
+      "servers": 2000,
+      "tool_calls_per_caller": 16000,
+      "type_violating_accept_rate": 0.0,
+      "valid_random_accept_rate": 1.0
+    }
+  },
+  "note": "SIMULATED: servers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q -- emptyfloor --seed 7 --out results/1036-emptyfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T22:36:58Z",
+    "wall_s": 0.067340201
+  },
+  "tools_per_server": 8
+}

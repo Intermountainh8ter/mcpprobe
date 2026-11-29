@@ -31,6 +31,7 @@ pub mod pindiff;
 pub mod pindiffmix;
 pub mod pinprecision;
 pub mod keywordedit;
+pub mod emptyfloor;
 
 use serde::{Deserialize, Serialize};
 
