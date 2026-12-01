@@ -247,3 +247,13 @@ Expected: empty_caller_accept_rate at q=0.25 lies in [0.23, 0.27] and within 0.0
 Falsifier: any cell where the empty caller's accepted-call rate differs from q by more than 0.02, the schema-valid random caller's rate is below 0.99, or the type-violating caller's rate exceeds 0.01.
 Run: cargo run --locked -q -- emptyfloor --seed 7 --out results/1036-emptyfloor.json
 Note: servers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-01T01:05:43Z acceptfloor proposal:efaf1acdb3ee3146e0170bae8faadb2794f5026da3c3e86113a646991f3141e0
+
+Hypothesis: on synthetic servers with 1-3 arguments, validation strictness v in {0, 0.5, 1}, a random caller whose arguments have the right type with probability 0.5, and 2000 seeded calls per cell, the mean accept rate of the random caller equals the closed form mean over v and m of (0.5 + 0.5(1-v))^m = 0.6233 within 0.03, and the constant caller's mean accept rate over tools equals the same value within 0.03 while its per-tool accept rate is only 0 or 1.
+
+Metric: /accept_rate/random_caller.
+Expected: random-caller accept rate in [0.593, 0.653] (closed form 0.6233).
+Falsifier: a random-caller accept rate outside [0.593, 0.653], or a constant-caller mean accept rate differing from the random-caller rate by more than 0.03.
+Run: cargo run --locked -q --release -- acceptfloor --seed 7 --n 2000 --out results/1286-acceptfloor.json
+Note: servers are synthetic by construction (SIMULATED); no server is contacted.

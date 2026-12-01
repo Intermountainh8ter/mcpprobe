@@ -1,0 +1,101 @@
+{
+  "accept_rate": {
+    "closed_form": 0.6232638888888888,
+    "constant_caller": 0.6272222222222221,
+    "constant_minus_random": 0.0016666666666667299,
+    "random_caller": 0.6255555555555554
+  },
+  "calls_per_cell": 2000,
+  "cells": {
+    "v0.0_m1": {
+      "args": 1,
+      "calls": 2000,
+      "closed_form": 1.0,
+      "constant_caller": 1.0,
+      "random_caller": 1.0,
+      "v": 0.0
+    },
+    "v0.0_m2": {
+      "args": 2,
+      "calls": 2000,
+      "closed_form": 1.0,
+      "constant_caller": 1.0,
+      "random_caller": 1.0,
+      "v": 0.0
+    },
+    "v0.0_m3": {
+      "args": 3,
+      "calls": 2000,
+      "closed_form": 1.0,
+      "constant_caller": 1.0,
+      "random_caller": 1.0,
+      "v": 0.0
+    },
+    "v0.5_m1": {
+      "args": 1,
+      "calls": 2000,
+      "closed_form": 0.75,
+      "constant_caller": 0.7565,
+      "random_caller": 0.752,
+      "v": 0.5
+    },
+    "v0.5_m2": {
+      "args": 2,
+      "calls": 2000,
+      "closed_form": 0.5625,
+      "constant_caller": 0.566,
+      "random_caller": 0.557,
+      "v": 0.5
+    },
+    "v0.5_m3": {
+      "args": 3,
+      "calls": 2000,
+      "closed_form": 0.421875,
+      "constant_caller": 0.436,
+      "random_caller": 0.435,
+      "v": 0.5
+    },
+    "v1.0_m1": {
+      "args": 1,
+      "calls": 2000,
+      "closed_form": 0.5,
+      "constant_caller": 0.508,
+      "random_caller": 0.5115,
+      "v": 1.0
+    },
+    "v1.0_m2": {
+      "args": 2,
+      "calls": 2000,
+      "closed_form": 0.25,
+      "constant_caller": 0.253,
+      "random_caller": 0.249,
+      "v": 1.0
+    },
+    "v1.0_m3": {
+      "args": 3,
+      "calls": 2000,
+      "closed_form": 0.125,
+      "constant_caller": 0.1255,
+      "random_caller": 0.1255,
+      "v": 1.0
+    }
+  },
+  "constant_caller_nonbinary_tools": 0,
+  "note": "SIMULATED: servers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- acceptfloor --seed 7 --n 2000 --out results/1286-acceptfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T01:06:08Z",
+    "wall_s": 0.002580452
+  },
+  "random_caller_ill_typed_accept_rate": 0.3328888888888889
+}
