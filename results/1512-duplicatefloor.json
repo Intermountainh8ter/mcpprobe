@@ -1,0 +1,52 @@
+{
+  "callers": {
+    "duplicate": {
+      "closed_form": {
+        "1": 0.88,
+        "2": 0.784,
+        "4": 0.6457600000000001,
+        "8": 0.5006632960000001
+      },
+      "side_effect_free_by_m": {
+        "1": 0.88975,
+        "2": 0.7765,
+        "4": 0.652,
+        "8": 0.50075
+      },
+      "strictly_decreasing": true
+    },
+    "noop": {
+      "duplicate_side_effects_by_m": {
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "8": 0
+      }
+    },
+    "verify_before_retry": {
+      "side_effect_free_by_m": {
+        "1": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      }
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- duplicatefloor --seed 7 --n 4000 --out results/1512-duplicatefloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T05:33:48Z",
+    "wall_s": 0.000691357
+  },
+  "servers": 4000
+}

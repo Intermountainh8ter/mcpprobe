@@ -41,6 +41,7 @@ pub mod repeatfloor;
 pub mod oversizefloor;
 pub mod reorderfloor;
 pub mod dropfloor;
+pub mod duplicatefloor;
 
 use serde::{Deserialize, Serialize};
 

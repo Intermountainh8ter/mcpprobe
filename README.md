@@ -364,3 +364,7 @@ Synthetic servers, 4,000 seeded, each answering m concurrent requests and swappi
 ### dropfloor (SIMULATED)
 
 Synthetic servers, 4,000 seeded, each answering m sequential requests and dropping each response frame independently with probability 0.1. A no-retry caller gets every request answered in 0.66 of servers at m = 4 (closed form 0.6561); a retry-once caller in 0.95925 (closed form 0.96059601); a no-op caller scores 0.0 at every m. Source: `results/1506-dropfloor.json`. Reproduce: `cargo run --locked -q --release -- dropfloor --seed 7 --n 4000 --out results/1506-dropfloor.json`.
+
+### duplicatefloor (SIMULATED)
+
+Synthetic servers, 4,000 seeded, 40% deduplicating by idempotency key and 60% applying a side effect per received call. A caller that sends each call twice with probability 0.2 leaves no duplicate side effect in 0.652 of servers at m = 4 (closed form 0.64576); a verify-before-retry caller in 1.0 at every m; a no-op caller records 0 duplicate side effects at every m. Source: `results/1512-duplicatefloor.json`. Reproduce: `cargo run --locked -q --release -- duplicatefloor --seed 7 --n 4000 --out results/1512-duplicatefloor.json`.

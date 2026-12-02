@@ -337,3 +337,13 @@ Expected: no-retry all-answered fraction at m=4 lies in [0.626, 0.686] (closed f
 Falsifier: any no-retry or retry-once fraction more than 0.03 from its closed form, a non-decreasing no-retry fraction across m, or a no-op caller above 0.0 answered requests.
 Run: cargo run --locked -q --release -- dropfloor --seed 7 --n 4000 --out results/1506-dropfloor.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T05:33:30Z duplicatefloor proposal:7fb75d54783d110b4dc3d3cfd26372db876665405b2781a21b0fb34a7d4b00b2
+
+Hypothesis: on 4000 seeded synthetic servers, of which 40% deduplicate by idempotency key and 60% apply a side effect per received call, a scripted caller that sends each of m calls twice with probability 0.2 leaves no duplicate side effect with fraction 0.4+0.6*(0.8)^m within 0.03 at m = 1, 2, 4, 8 (0.88, 0.784, 0.6458, 0.5007), the fraction is strictly decreasing in m, a verify-before-retry caller has no duplicate side effect at exactly 1.0 at every m, and a no-op caller (sends no calls) records exactly 0 duplicate side effects.
+
+Metric: /callers/duplicate/side_effect_free_by_m/4.
+Expected: duplicate-caller side-effect-free fraction at m=4 lies in [0.616, 0.676] (closed form 0.6458); m=1 about 0.88, m=2 about 0.784, m=8 about 0.5007; verify-before-retry exactly 1.0; no-op exactly 0 duplicate side effects.
+Falsifier: any duplicate-caller fraction more than 0.03 from its closed form, a non-decreasing fraction across m, a verify-before-retry fraction below 1.0, or a no-op caller with any duplicate side effect.
+Run: cargo run --locked -q --release -- duplicatefloor --seed 7 --n 4000 --out results/1512-duplicatefloor.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
