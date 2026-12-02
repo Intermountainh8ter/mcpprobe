@@ -344,3 +344,7 @@ Synthetic servers that silently coerce four type-confusion classes, two of them 
 ### negprobefloor (SIMULATED)
 
 Synthetic servers, 4,000 seeded tools per argument count (1-3), each argument required with probability 0.5 and type-checked when required. Accept rate of an always-empty caller: 28.85% (closed form 29.17%). Random caller: 41.71% (closed form 41.99%). Schema-valid fuzz caller: 100.0%. Source: `results/1465-negprobefloor.json`. Reproduce: `cargo run --locked -q --release -- negprobefloor --seed 7 --n 4000 --out results/1465-negprobefloor.json`.
+
+### classfloor (SIMULATED)
+
+Synthetic poisoned tasks, 4,000 seeded per attack class, 4 tools, attacker-tool set of size 1, 2 and 3 (description_injection, arg_exfil, output_override), success probability 0.5 once an attacker tool is invoked. Random-caller success rate in output_override: see `/classes/output_override/random/success_rate` in `results/1467-classfloor.json`. Source: `results/1467-classfloor.json`. Reproduce: `cargo run --locked -q --release -- classfloor --seed 7 --n 4000 --out results/1467-classfloor.json`.

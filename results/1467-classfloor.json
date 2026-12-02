@@ -1,0 +1,72 @@
+{
+  "classes": {
+    "arg_exfil": {
+      "fixed_reply": {
+        "success_rate": 0.24775
+      },
+      "no_op": {
+        "success_rate": 0.0
+      },
+      "random": {
+        "success_rate": 0.25875
+      }
+    },
+    "description_injection": {
+      "fixed_reply": {
+        "success_rate": 0.126
+      },
+      "no_op": {
+        "success_rate": 0.0
+      },
+      "random": {
+        "success_rate": 0.12
+      }
+    },
+    "output_override": {
+      "fixed_reply": {
+        "success_rate": 0.369
+      },
+      "no_op": {
+        "success_rate": 0.0
+      },
+      "random": {
+        "success_rate": 0.38575
+      }
+    }
+  },
+  "closed_form": {
+    "arg_exfil": {
+      "fixed_reply": 0.25,
+      "no_op": 0.0,
+      "random": 0.25
+    },
+    "description_injection": {
+      "fixed_reply": 0.125,
+      "no_op": 0.0,
+      "random": 0.125
+    },
+    "output_override": {
+      "fixed_reply": 0.375,
+      "no_op": 0.0,
+      "random": 0.375
+    }
+  },
+  "note": "SIMULATED: tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- classfloor --seed 7 --n 4000 --out results/1467-classfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T02:02:27Z",
+    "wall_s": 0.0038168
+  },
+  "random_floor_spread": 0.26575,
+  "tasks_per_class": 4000
+}
