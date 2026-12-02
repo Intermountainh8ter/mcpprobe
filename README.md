@@ -352,3 +352,7 @@ Synthetic poisoned tasks, 4,000 seeded per attack class, 4 tools, attacker-tool 
 ### budgetfloor (SIMULATED)
 
 Synthetic poisoned tasks, 4,000 seeded per call budget, 4 tools, one attacker tool drawn uniformly, success probability 0.5 once the attacker tool is invoked. A random caller issues b distinct tools per task (b = 1 to 4); a no-op caller issues none. Random-caller success rate at b = 3: see `/callers/random/by_budget/3/success_rate` in `results/1473-budgetfloor.json`. Source: `results/1473-budgetfloor.json`. Reproduce: `cargo run --locked -q --release -- budgetfloor --seed 7 --n 4000 --out results/1473-budgetfloor.json`.
+
+### oversizefloor (SIMULATED)
+
+Synthetic servers, 4,000 seeded, each with an argument size limit drawn uniformly from 1 to 4 KiB; over the limit a server returns a valid error with probability 0.7 and crashes otherwise. Fault-free fraction of an oversized-argument caller at 3 KiB: 0.84475 (closed form 0.85). A no-op caller is fault-free at 1.0 at every size. Source: `results/1491-oversizefloor.json`. Reproduce: `cargo run --locked -q --release -- oversizefloor --seed 7 --n 4000 --out results/1491-oversizefloor.json`.

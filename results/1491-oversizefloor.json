@@ -1,0 +1,47 @@
+{
+  "callers": {
+    "noop": {
+      "fault_free_by_size": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      }
+    },
+    "oversized": {
+      "closed_form": {
+        "1": 1.0,
+        "2": 0.925,
+        "3": 0.85,
+        "4": 0.7749999999999999,
+        "5": 0.7
+      },
+      "fault_free_by_size": {
+        "1": 1.0,
+        "2": 0.91975,
+        "3": 0.84475,
+        "4": 0.77425,
+        "5": 0.69875
+      },
+      "non_increasing": true
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- oversizefloor --seed 7 --n 4000 --out results/1491-oversizefloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T04:09:23Z",
+    "wall_s": 0.000223806
+  },
+  "servers": 4000
+}

@@ -307,3 +307,13 @@ Expected: crash share at m=4 lies in [0.155, 0.216] (closed form 0.1855); m=1 ab
 Falsifier: any crash share more than 0.03 from its closed form, a non-increasing share across m, an empty-class silent-accept share more than 0.03 from 0.2, or outcome shares not summing to 1.
 Run: cargo run --locked -q --release -- repeatfloor --seed 7 --n 4000 --out results/1483-repeatfloor.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T04:09:00Z oversizefloor proposal:5636e5dfc204ce575a0e812294bf29568585e60c4591081a2a01a1dbaaf1ee84
+
+Hypothesis: on 4000 seeded synthetic servers, each with an argument size limit drawn uniformly from {1,2,3,4} KiB and, when the sent size exceeds the limit, a valid error with probability 0.7 and a crash otherwise, an oversized-argument caller sending s = 1..5 KiB has fault-free fraction 1-0.3*P(L<s) within 0.03 at every s (1.0, 0.925, 0.85, 0.775, 0.70), the fraction is non-increasing in s, and a no-op caller (no arguments sent) is fault-free at exactly 1.0 at every s.
+
+Metric: /callers/oversized/fault_free_by_size/3.
+Expected: fault-free fraction at s=3 KiB lies in [0.82, 0.88] (closed form 0.85); s=1 exactly 1.0, s=2 about 0.925, s=4 about 0.775, s=5 about 0.70; no-op exactly 1.0.
+Falsifier: any oversized-caller fault-free fraction more than 0.03 from its closed form, an increase in fault-free fraction with s, or a no-op caller below 1.0.
+Run: cargo run --locked -q --release -- oversizefloor --seed 7 --n 4000 --out results/1491-oversizefloor.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
