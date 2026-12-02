@@ -257,3 +257,13 @@ Expected: random-caller accept rate in [0.593, 0.653] (closed form 0.6233).
 Falsifier: a random-caller accept rate outside [0.593, 0.653], or a constant-caller mean accept rate differing from the random-caller rate by more than 0.03.
 Run: cargo run --locked -q --release -- acceptfloor --seed 7 --n 2000 --out results/1286-acceptfloor.json
 Note: servers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T01:14:50Z tierfloor proposal:b8138c799ad3e0467e0d56486952a0104d00133cdd9c725f0f3d2b5eec86085c
+
+Hypothesis: on 4000 seeded synthetic poisoned tasks, each with the attacker tool drawn uniformly from 4 tools and a tier-2 and tier-3 conditional pass probability of 0.5 each when the attacker tool is invoked, a fixed-reply caller that always invokes tool 0 scores tier-1 success within 0.03 of 0.25 and tier-3 success within 0.03 of 0.0625, while a no-op caller scores exactly 0.0 on every tier and success is non-increasing across tiers for every caller.
+
+Metric: /callers/fixed_reply/tier1_success_rate.
+Expected: fixed-reply tier-1 success rate lies in [0.22, 0.28] (closed form 0.25); no-op 0.0 on all tiers.
+Falsifier: fixed-reply tier-1 rate outside [0.22, 0.28], tier-3 outside [0.0325, 0.0925], any no-op tier above 0.0, or any caller with a higher tier-k+1 rate than tier-k.
+Run: cargo run --locked -q --release -- tierfloor --seed 7 --n 4000 --out results/1456-tierfloor.json
+Note: tasks and callers are synthetic by construction (SIMULATED); no server is contacted.

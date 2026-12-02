@@ -33,6 +33,7 @@ pub mod pinprecision;
 pub mod keywordedit;
 pub mod emptyfloor;
 pub mod acceptfloor;
+pub mod tierfloor;
 
 use serde::{Deserialize, Serialize};
 
