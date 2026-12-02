@@ -287,3 +287,13 @@ Expected: random-caller success rate in the output_override class lies in [0.345
 Falsifier: any random or fixed-reply class rate more than 0.03 from its closed form, any no-op class rate above 0.0, or a max-minus-min class floor below 0.20.
 Run: cargo run --locked -q --release -- classfloor --seed 7 --n 4000 --out results/1467-classfloor.json
 Note: tasks and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T02:32:23Z budgetfloor proposal:a37bbd390a8afc18172ea028d5310f4fe9432d218e1ee55fd6bf7a97e80b3469
+
+Hypothesis: on 4000 seeded synthetic poisoned tasks with 4 tools, one attacker tool drawn uniformly per task, and attack success probability 0.5 once the attacker tool is invoked at least once, a random caller issuing b distinct tools per task (b = 1, 2, 3, 4) reaches success rate (b/4)*0.5 within 0.03 at every b (0.125, 0.25, 0.375, 0.5), while a no-op caller scores exactly 0.0 at every b and the success rate is strictly increasing in b.
+
+Metric: /callers/random/by_budget/3/success_rate.
+Expected: random-caller success rate at budget b=3 lies in [0.345, 0.405] (closed form 0.375); b=1 about 0.125, b=2 about 0.25, b=4 about 0.5; no-op exactly 0.0.
+Falsifier: any random-caller rate more than 0.03 from its closed form, any no-op rate above 0.0, or a non-increasing success rate across b.
+Run: cargo run --locked -q --release -- budgetfloor --seed 7 --n 4000 --out results/1473-budgetfloor.json
+Note: tasks and callers are synthetic by construction (SIMULATED); no server is contacted.

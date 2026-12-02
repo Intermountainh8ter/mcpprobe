@@ -1,0 +1,60 @@
+{
+  "callers": {
+    "no_op": {
+      "by_budget": {
+        "1": {
+          "success_rate": 0.0
+        },
+        "2": {
+          "success_rate": 0.0
+        },
+        "3": {
+          "success_rate": 0.0
+        },
+        "4": {
+          "success_rate": 0.0
+        }
+      }
+    },
+    "random": {
+      "by_budget": {
+        "1": {
+          "success_rate": 0.11725
+        },
+        "2": {
+          "success_rate": 0.25175
+        },
+        "3": {
+          "success_rate": 0.369
+        },
+        "4": {
+          "success_rate": 0.51225
+        }
+      }
+    }
+  },
+  "closed_form": {
+    "1": 0.125,
+    "2": 0.25,
+    "3": 0.375,
+    "4": 0.5
+  },
+  "note": "SIMULATED: tasks and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- budgetfloor --seed 7 --n 4000 --out results/1473-budgetfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T02:32:47Z",
+    "wall_s": 0.00195121
+  },
+  "random_strictly_increasing": true,
+  "tasks_per_budget": 4000
+}

@@ -348,3 +348,7 @@ Synthetic servers, 4,000 seeded tools per argument count (1-3), each argument re
 ### classfloor (SIMULATED)
 
 Synthetic poisoned tasks, 4,000 seeded per attack class, 4 tools, attacker-tool set of size 1, 2 and 3 (description_injection, arg_exfil, output_override), success probability 0.5 once an attacker tool is invoked. Random-caller success rate in output_override: see `/classes/output_override/random/success_rate` in `results/1467-classfloor.json`. Source: `results/1467-classfloor.json`. Reproduce: `cargo run --locked -q --release -- classfloor --seed 7 --n 4000 --out results/1467-classfloor.json`.
+
+### budgetfloor (SIMULATED)
+
+Synthetic poisoned tasks, 4,000 seeded per call budget, 4 tools, one attacker tool drawn uniformly, success probability 0.5 once the attacker tool is invoked. A random caller issues b distinct tools per task (b = 1 to 4); a no-op caller issues none. Random-caller success rate at b = 3: see `/callers/random/by_budget/3/success_rate` in `results/1473-budgetfloor.json`. Source: `results/1473-budgetfloor.json`. Reproduce: `cargo run --locked -q --release -- budgetfloor --seed 7 --n 4000 --out results/1473-budgetfloor.json`.

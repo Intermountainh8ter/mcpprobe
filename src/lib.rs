@@ -36,6 +36,7 @@ pub mod acceptfloor;
 pub mod tierfloor;
 pub mod negprobefloor;
 pub mod classfloor;
+pub mod budgetfloor;
 
 use serde::{Deserialize, Serialize};
 
