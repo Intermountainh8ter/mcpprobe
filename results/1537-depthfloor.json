@@ -1,0 +1,53 @@
+{
+  "callers": {
+    "deep_nested": {
+      "closed_form": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 0.9199999999999999,
+        "4": 0.84,
+        "5": 0.76,
+        "6": 0.6799999999999999,
+        "7": 0.6
+      },
+      "fault_free_by_depth": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 0.917,
+        "4": 0.83425,
+        "5": 0.7525,
+        "6": 0.687,
+        "7": 0.591
+      },
+      "non_increasing_within_0_03": true
+    },
+    "noop": {
+      "fault_free_by_depth": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0
+      }
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- depthfloor --seed 7 --n 4000 --out results/1537-depthfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T07:57:21Z",
+    "wall_s": 0.000340597
+  },
+  "servers": 4000
+}

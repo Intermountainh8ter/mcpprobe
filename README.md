@@ -368,3 +368,7 @@ Synthetic servers, 4,000 seeded, each answering m sequential requests and droppi
 ### duplicatefloor (SIMULATED)
 
 Synthetic servers, 4,000 seeded, 40% deduplicating by idempotency key and 60% applying a side effect per received call. A caller that sends each call twice with probability 0.2 leaves no duplicate side effect in 0.652 of servers at m = 4 (closed form 0.64576); a verify-before-retry caller in 1.0 at every m; a no-op caller records 0 duplicate side effects at every m. Source: `results/1512-duplicatefloor.json`. Reproduce: `cargo run --locked -q --release -- duplicatefloor --seed 7 --n 4000 --out results/1512-duplicatefloor.json`.
+
+### depthfloor (SIMULATED)
+
+Synthetic servers, 4,000 seeded, each with a nesting-depth limit drawn uniformly from {2, 3, 4, 5, 6}; past its limit a server returns a valid error with probability 0.6 and crashes otherwise. A deeply-nested-argument caller is fault-free in 0.7525 of servers at depth 5 (closed form 0.76), 0.917 at depth 3 (0.92) and 0.591 at depth 7 (0.6); depths 1 and 2 are 1.0. A no-op caller is fault-free at 1.0 at every depth. Source: `results/1537-depthfloor.json`. Reproduce: `cargo run --locked -q --release -- depthfloor --seed 7 --n 4000 --out results/1537-depthfloor.json`.

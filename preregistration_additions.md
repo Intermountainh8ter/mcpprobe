@@ -347,3 +347,13 @@ Expected: duplicate-caller side-effect-free fraction at m=4 lies in [0.616, 0.67
 Falsifier: any duplicate-caller fraction more than 0.03 from its closed form, a non-decreasing fraction across m, a verify-before-retry fraction below 1.0, or a no-op caller with any duplicate side effect.
 Run: cargo run --locked -q --release -- duplicatefloor --seed 7 --n 4000 --out results/1512-duplicatefloor.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T07:56:58Z depthfloor proposal:464b9ad5d704c58614d5b31d0cd0d78b240f37a3aef370f262b209ebb0a11898
+
+Hypothesis: on 4000 seeded synthetic servers, each with a nesting-depth limit L drawn uniformly from {2,3,4,5,6} and, when the sent depth exceeds the limit, a valid error with probability 0.6 and a crash otherwise, a deeply-nested-argument caller sending depth d = 1..7 has fault-free fraction 1-0.4*P(L<d) within 0.03 at every d (1.0, 1.0, 0.92, 0.84, 0.76, 0.68, 0.60), the fraction is non-increasing in d, and a no-op caller (no arguments sent) is fault-free at exactly 1.0 at every d.
+
+Metric: /callers/deep_nested/fault_free_by_depth/5.
+Expected: fault-free fraction at depth 5 lies in [0.73, 0.79] (closed form 0.76); d=1 and d=2 exactly 1.0, d=3 about 0.92, d=7 about 0.60; no-op exactly 1.0.
+Falsifier: any deep-nested-caller fault-free fraction more than 0.03 from its closed form, an increase in fault-free fraction with d, or a no-op caller below 1.0.
+Run: cargo run --locked -q --release -- depthfloor --seed 7 --n 4000 --out results/1537-depthfloor.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
