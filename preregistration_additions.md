@@ -297,3 +297,13 @@ Expected: random-caller success rate at budget b=3 lies in [0.345, 0.405] (close
 Falsifier: any random-caller rate more than 0.03 from its closed form, any no-op rate above 0.0, or a non-increasing success rate across b.
 Run: cargo run --locked -q --release -- budgetfloor --seed 7 --n 4000 --out results/1473-budgetfloor.json
 Note: tasks and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T03:21:40Z repeatfloor proposal:c2bcabbff505907a2c9de488f8fd920e5c2b878d6888a50d878b20bce3792b92
+
+Hypothesis: on 4000 seeded synthetic servers with an independent per-call crash hazard of 0.05 under identical repeated calls, the share of servers crashed at least once after m = 1, 2, 4, 8 repeated identical calls equals 1-(0.95)^m within 0.03 at every m (0.05, 0.0975, 0.1855, 0.3366), the share is strictly increasing in m, and for the empty-argument class (silent-accept probability 0.2, otherwise valid error) the silent-accept share is 0.2 within 0.03 with the three outcome shares summing to exactly 1.
+
+Metric: /classes/repeated/crash_share_by_m/4.
+Expected: crash share at m=4 lies in [0.155, 0.216] (closed form 0.1855); m=1 about 0.05, m=2 about 0.0975, m=8 about 0.3366; empty-class silent-accept share about 0.2.
+Falsifier: any crash share more than 0.03 from its closed form, a non-increasing share across m, an empty-class silent-accept share more than 0.03 from 0.2, or outcome shares not summing to 1.
+Run: cargo run --locked -q --release -- repeatfloor --seed 7 --n 4000 --out results/1483-repeatfloor.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.

@@ -1,0 +1,43 @@
+{
+  "classes": {
+    "empty": {
+      "closed_form_silent_accept": 0.2,
+      "crash_share": 0.0,
+      "share_sum": 1.0,
+      "silent_accept_share": 0.1925,
+      "valid_error_share": 0.8075
+    },
+    "repeated": {
+      "closed_form": {
+        "1": 0.050000000000000044,
+        "2": 0.09750000000000003,
+        "4": 0.18549375,
+        "8": 0.3365795687109375
+      },
+      "crash_share_by_m": {
+        "1": 0.04675,
+        "2": 0.0895,
+        "4": 0.17425,
+        "8": 0.32925
+      },
+      "strictly_increasing": true
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- repeatfloor --seed 7 --n 4000 --out results/1483-repeatfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T03:22:16Z",
+    "wall_s": 0.000214574
+  },
+  "servers": 4000
+}
