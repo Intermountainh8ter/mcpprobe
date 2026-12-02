@@ -340,3 +340,7 @@ Synthetic servers that silently coerce four type-confusion classes, two of them 
 ### emptyfloor (SIMULATED)
 
 `mcpprobe emptyfloor --seed 7 --out results/1036-emptyfloor.json` sweeps the share q of tools with no required argument (2000 servers of 8 tools per cell) against a required-field-validating server. Empty-argument caller accepted-call rate: 0.0978125 at q = 0.1, 0.249375 at q = 0.25, 0.49575 at q = 0.5; the schema-valid random caller's rate is 1.0 and the type-violating caller's rate is 0.0 in every cell. Source: `results/1036-emptyfloor.json`. Servers are synthetic; no server is contacted.
+
+### negprobefloor (SIMULATED)
+
+Synthetic servers, 4,000 seeded tools per argument count (1-3), each argument required with probability 0.5 and type-checked when required. Accept rate of an always-empty caller: 28.85% (closed form 29.17%). Random caller: 41.71% (closed form 41.99%). Schema-valid fuzz caller: 100.0%. Source: `results/1465-negprobefloor.json`. Reproduce: `cargo run --locked -q --release -- negprobefloor --seed 7 --n 4000 --out results/1465-negprobefloor.json`.

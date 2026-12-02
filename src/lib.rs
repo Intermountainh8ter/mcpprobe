@@ -34,6 +34,7 @@ pub mod keywordedit;
 pub mod emptyfloor;
 pub mod acceptfloor;
 pub mod tierfloor;
+pub mod negprobefloor;
 
 use serde::{Deserialize, Serialize};
 

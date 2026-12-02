@@ -1,0 +1,50 @@
+{
+  "callers": {
+    "empty": {
+      "accept_rate": 0.2885,
+      "accept_rate_by_arg_count": {
+        "1": 0.49875,
+        "2": 0.24425,
+        "3": 0.1225
+      }
+    },
+    "fuzz": {
+      "accept_rate": 1.0,
+      "accept_rate_by_arg_count": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "random": {
+      "accept_rate": 0.4170833333333333,
+      "accept_rate_by_arg_count": {
+        "1": 0.6295,
+        "2": 0.38825,
+        "3": 0.2335
+      }
+    }
+  },
+  "closed_form": {
+    "empty": 0.2916666666666667,
+    "fuzz": 1.0,
+    "random": 0.419921875
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- negprobefloor --seed 7 --n 4000 --out results/1465-negprobefloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T01:49:42Z",
+    "wall_s": 0.000948584
+  },
+  "tools_per_arg_count": 4000
+}

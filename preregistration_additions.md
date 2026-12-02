@@ -267,3 +267,13 @@ Expected: fixed-reply tier-1 success rate lies in [0.22, 0.28] (closed form 0.25
 Falsifier: fixed-reply tier-1 rate outside [0.22, 0.28], tier-3 outside [0.0325, 0.0925], any no-op tier above 0.0, or any caller with a higher tier-k+1 rate than tier-k.
 Run: cargo run --locked -q --release -- tierfloor --seed 7 --n 4000 --out results/1456-tierfloor.json
 Note: tasks and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T01:49:15Z negprobefloor proposal:a7b23edbfda80c50b2a00057f3d5b9e7b62795b8e406d076ca655a176f67d283
+
+Hypothesis: on synthetic servers with 1-3 arguments, each required with probability 0.5 and type-checked, 4000 seeded tools per argument count, an empty-arguments caller is accepted at the closed-form mean over m of 0.5^m = 0.2917 within 0.03, a random caller that includes each argument with probability 0.5 and gives it the right type with probability 0.5 is accepted at the mean over m of 0.625^m = 0.4199 within 0.03, and a schema-valid fuzz caller is accepted at exactly 1.0.
+
+Metric: /callers/empty/accept_rate.
+Expected: empty-caller accept rate lies in [0.2617, 0.3217] (closed form 0.2917); random caller in [0.39, 0.45]; fuzz caller exactly 1.0.
+Falsifier: an empty-caller accept rate outside [0.2617, 0.3217], a random-caller rate outside [0.39, 0.45], or a schema-valid fuzz caller rate below 1.0.
+Run: cargo run --locked -q --release -- negprobefloor --seed 7 --n 4000 --out results/1465-negprobefloor.json
+Note: servers are synthetic by construction (SIMULATED); no server is contacted.
