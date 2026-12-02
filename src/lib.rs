@@ -40,6 +40,7 @@ pub mod budgetfloor;
 pub mod repeatfloor;
 pub mod oversizefloor;
 pub mod reorderfloor;
+pub mod dropfloor;
 
 use serde::{Deserialize, Serialize};
 

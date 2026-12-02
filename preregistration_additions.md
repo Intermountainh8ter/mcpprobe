@@ -327,3 +327,13 @@ Expected: positional-caller all-correct fraction at m=4 lies in [0.78, 0.84] (cl
 Falsifier: any positional all-correct fraction more than 0.03 from its closed form, a non-decreasing fraction across m, an id-matching fraction below 1.0, or a no-op caller above 0.0.
 Run: cargo run --locked -q --release -- reorderfloor --seed 7 --n 4000 --out results/1504-reorderfloor.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T05:08:45Z dropfloor proposal:de5ff4bcc76d62d5fa765c99285bcb6f09b3972ccabd4925f773dd2779fd987a
+
+Hypothesis: on 4000 seeded synthetic servers that each answer m sequential requests and drop each response frame independently with probability 0.1, a scripted no-retry caller gets every request answered with fraction (0.9)^m within 0.03 at m = 2, 4, 8 (0.81, 0.6561, 0.4305), a retry-once caller (one resend per dropped request, independent drop) gets every request answered with fraction (0.99)^m within 0.03 at the same m (0.9801, 0.9606, 0.9227), the no-retry fraction is strictly decreasing in m, and a no-op caller (sends no requests) scores exactly 0.0 answered requests.
+
+Metric: /callers/noretry/all_answered_by_m/4.
+Expected: no-retry all-answered fraction at m=4 lies in [0.626, 0.686] (closed form 0.6561); m=2 about 0.81, m=8 about 0.4305; retry-once about 0.9606 at m=4; no-op exactly 0.0.
+Falsifier: any no-retry or retry-once fraction more than 0.03 from its closed form, a non-decreasing no-retry fraction across m, or a no-op caller above 0.0 answered requests.
+Run: cargo run --locked -q --release -- dropfloor --seed 7 --n 4000 --out results/1506-dropfloor.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.

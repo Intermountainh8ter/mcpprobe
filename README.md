@@ -360,3 +360,7 @@ Synthetic servers, 4,000 seeded, each with an argument size limit drawn uniforml
 ### reorderfloor (SIMULATED)
 
 Synthetic servers, 4,000 seeded, each answering m concurrent requests and swapping each disjoint adjacent response pair with probability 0.1. A positional-matching caller attributes every response correctly in 0.80825 of servers at m = 4 (closed form 0.81); an id-matching caller scores 1.0 and a no-op caller 0.0 at every m. Source: `results/1504-reorderfloor.json`. Reproduce: `cargo run --locked -q --release -- reorderfloor --seed 7 --n 4000 --out results/1504-reorderfloor.json`.
+
+### dropfloor (SIMULATED)
+
+Synthetic servers, 4,000 seeded, each answering m sequential requests and dropping each response frame independently with probability 0.1. A no-retry caller gets every request answered in 0.66 of servers at m = 4 (closed form 0.6561); a retry-once caller in 0.95925 (closed form 0.96059601); a no-op caller scores 0.0 at every m. Source: `results/1506-dropfloor.json`. Reproduce: `cargo run --locked -q --release -- dropfloor --seed 7 --n 4000 --out results/1506-dropfloor.json`.

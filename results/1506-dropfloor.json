@@ -1,0 +1,53 @@
+{
+  "callers": {
+    "noop": {
+      "all_answered_by_m": {
+        "2": 0.0,
+        "4": 0.0,
+        "8": 0.0
+      }
+    },
+    "noretry": {
+      "all_answered_by_m": {
+        "2": 0.81725,
+        "4": 0.66,
+        "8": 0.43025
+      },
+      "closed_form": {
+        "2": 0.81,
+        "4": 0.6561000000000001,
+        "8": 0.43046721000000016
+      },
+      "strictly_decreasing": true
+    },
+    "retry_once": {
+      "all_answered_by_m": {
+        "2": 0.981,
+        "4": 0.95925,
+        "8": 0.92575
+      },
+      "closed_form": {
+        "2": 0.9801,
+        "4": 0.96059601,
+        "8": 0.92274469442792
+      }
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- dropfloor --seed 7 --n 4000 --out results/1506-dropfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T05:08:58Z",
+    "wall_s": 0.000808689
+  },
+  "servers": 4000
+}
