@@ -356,3 +356,7 @@ Synthetic poisoned tasks, 4,000 seeded per call budget, 4 tools, one attacker to
 ### oversizefloor (SIMULATED)
 
 Synthetic servers, 4,000 seeded, each with an argument size limit drawn uniformly from 1 to 4 KiB; over the limit a server returns a valid error with probability 0.7 and crashes otherwise. Fault-free fraction of an oversized-argument caller at 3 KiB: 0.84475 (closed form 0.85). A no-op caller is fault-free at 1.0 at every size. Source: `results/1491-oversizefloor.json`. Reproduce: `cargo run --locked -q --release -- oversizefloor --seed 7 --n 4000 --out results/1491-oversizefloor.json`.
+
+### reorderfloor (SIMULATED)
+
+Synthetic servers, 4,000 seeded, each answering m concurrent requests and swapping each disjoint adjacent response pair with probability 0.1. A positional-matching caller attributes every response correctly in 0.80825 of servers at m = 4 (closed form 0.81); an id-matching caller scores 1.0 and a no-op caller 0.0 at every m. Source: `results/1504-reorderfloor.json`. Reproduce: `cargo run --locked -q --release -- reorderfloor --seed 7 --n 4000 --out results/1504-reorderfloor.json`.

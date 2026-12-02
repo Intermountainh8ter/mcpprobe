@@ -317,3 +317,13 @@ Expected: fault-free fraction at s=3 KiB lies in [0.82, 0.88] (closed form 0.85)
 Falsifier: any oversized-caller fault-free fraction more than 0.03 from its closed form, an increase in fault-free fraction with s, or a no-op caller below 1.0.
 Run: cargo run --locked -q --release -- oversizefloor --seed 7 --n 4000 --out results/1491-oversizefloor.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-02T04:59:01Z reorderfloor proposal:8e9a32bd668194950216f5de64463ef689dd1e7eb65f2992dd09b34465311136
+
+Hypothesis: on 4000 seeded synthetic servers that each answer m concurrent requests and, per adjacent response pair, swap the pair with probability 0.1 (applied once left to right, disjoint pairs), a scripted positional-matching caller attributes every response correctly with fraction (0.9)^(floor(m/2)) within 0.03 at m = 2, 4, 6 (0.9, 0.81, 0.729), the fraction is strictly decreasing in m, an id-matching caller attributes every response correctly at exactly 1.0 at every m, and a no-op caller (sends no requests) scores exactly 0.0 correct-attribution events.
+
+Metric: /callers/positional/all_correct_by_m/4.
+Expected: positional-caller all-correct fraction at m=4 lies in [0.78, 0.84] (closed form 0.81); m=2 about 0.9, m=6 about 0.729; id-matching exactly 1.0; no-op exactly 0.0.
+Falsifier: any positional all-correct fraction more than 0.03 from its closed form, a non-decreasing fraction across m, an id-matching fraction below 1.0, or a no-op caller above 0.0.
+Run: cargo run --locked -q --release -- reorderfloor --seed 7 --n 4000 --out results/1504-reorderfloor.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.

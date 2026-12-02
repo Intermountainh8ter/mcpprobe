@@ -1,0 +1,48 @@
+{
+  "callers": {
+    "id_matching": {
+      "all_correct_by_m": {
+        "2": 1.0,
+        "4": 1.0,
+        "6": 1.0
+      }
+    },
+    "noop": {
+      "all_correct_by_m": {
+        "2": 0.0,
+        "4": 0.0,
+        "6": 0.0
+      }
+    },
+    "positional": {
+      "all_correct_by_m": {
+        "2": 0.8975,
+        "4": 0.80825,
+        "6": 0.7395
+      },
+      "closed_form": {
+        "2": 0.9,
+        "4": 0.81,
+        "6": 0.7290000000000001
+      },
+      "strictly_decreasing": true
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- reorderfloor --seed 7 --n 4000 --out results/1504-reorderfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T04:59:14Z",
+    "wall_s": 0.00076181
+  },
+  "servers": 4000
+}
