@@ -389,3 +389,7 @@ Synthetic servers, 4,000 seeded, each crashing after N calls with N drawn unifor
 ### benignreject (SIMULATED, iteration 1719)
 
 On 4000 seeded synthetic servers per cell, the false-rejection rate of a benign-perturbation caller at strictness 0.40 was 0.4026875; an error-as-failure grader passed it at 0.5973125 and an intent-preserving grader at 1.0 (`results/1719-benignreject.json`). Servers are synthetic; no real server was contacted.
+
+### outputcheck (SIMULATED, iteration 1739)
+
+On 4000 seeded synthetic servers per cell, a strict outputSchema-validating client detected 0.8866580310880829 of violating responses at violation probability 0.40, with a maximum deviation of 0.011658031088082943 from 0.875 across cells; a lenient client silently accepted a share of 1.0 of violating responses (`results/1739-outputcheck.json`). Servers are synthetic; no real server was contacted.

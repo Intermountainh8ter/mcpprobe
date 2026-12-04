@@ -47,6 +47,7 @@ pub mod duplicatefloor;
 pub mod depthfloor;
 pub mod crashfloor;
 pub mod benignreject;
+pub mod outputcheck;
 
 use serde::{Deserialize, Serialize};
 

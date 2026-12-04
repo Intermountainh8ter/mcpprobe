@@ -397,3 +397,13 @@ Expected: false-rejection rate at s=0.40 lies in [0.37, 0.43]; error-as-failure 
 Falsifier: any cell whose measured false-rejection rate deviates from s by more than 0.03, or an intent-preserving grader pass rate below 1.0 for a caller whose accepted calls all store the intended value.
 Run: cargo run --locked -q --release -- benignreject --seed 7 --n 4000 --out results/1719-benignreject.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted. Each server receives one call per class; rates are pooled over servers and classes.
+
+## 2026-12-04T18:02:42Z outputcheck proposal:2e3128ae31d086c5fd46ca31d1a0003f9ccf26f068fd9a4efebc263eed78552b
+
+Hypothesis: on 4000 seeded synthetic servers per cell, with violation probability v in {0.05, 0.10, 0.20, 0.40} and four equally likely mutation classes (missing required field, wrong type, null for required field, extra key, the extra key being detectable only when the schema sets additionalProperties false, which holds for half of servers), a lenient client silently accepts every violating response (silent-accept share 1.0 of violations) while a strict outputSchema-validating client detects 0.875 of violations within 0.03 in every cell; the undetected remainder is the extra-key class.
+
+Metric: /summary/strict_detection_rate_at_max_violation.
+Expected: strict-validator detection rate of violating responses at v=0.40 lies in [0.845, 0.905]; lenient-client silent-accept share of violating responses equals 1.0 in every cell.
+Falsifier: any cell whose strict detection rate deviates from 0.875 by more than 0.03, or a lenient-client silent-accept share below 1.0 for violating responses.
+Run: cargo run --locked -q --release -- outputcheck --seed 7 --n 4000 --out results/1739-outputcheck.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.

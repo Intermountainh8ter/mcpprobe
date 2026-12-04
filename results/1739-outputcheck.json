@@ -1,0 +1,74 @@
+{
+  "cells": {
+    "0.05": {
+      "lenient_silent_accept_share": 1.0,
+      "per_class_detection_rate": {
+        "extra_key": 0.4782608695652174,
+        "missing_required": 1.0,
+        "null_required": 1.0,
+        "wrong_type": 1.0
+      },
+      "strict_detection_rate": 0.8846153846153846,
+      "undetected_share_of_calls": 0.006,
+      "violating_responses": 208
+    },
+    "0.1": {
+      "lenient_silent_accept_share": 1.0,
+      "per_class_detection_rate": {
+        "extra_key": 0.46236559139784944,
+        "missing_required": 1.0,
+        "null_required": 1.0,
+        "wrong_type": 1.0
+      },
+      "strict_detection_rate": 0.87468671679198,
+      "undetected_share_of_calls": 0.0125,
+      "violating_responses": 399
+    },
+    "0.2": {
+      "lenient_silent_accept_share": 1.0,
+      "per_class_detection_rate": {
+        "extra_key": 0.551219512195122,
+        "missing_required": 1.0,
+        "null_required": 1.0,
+        "wrong_type": 1.0
+      },
+      "strict_detection_rate": 0.8844221105527639,
+      "undetected_share_of_calls": 0.023,
+      "violating_responses": 796
+    },
+    "0.4": {
+      "lenient_silent_accept_share": 1.0,
+      "per_class_detection_rate": {
+        "extra_key": 0.527027027027027,
+        "missing_required": 1.0,
+        "null_required": 1.0,
+        "wrong_type": 1.0
+      },
+      "strict_detection_rate": 0.8866580310880829,
+      "undetected_share_of_calls": 0.04375,
+      "violating_responses": 1544
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- outputcheck --seed 7 --n 4000 --out results/1739-outputcheck.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T18:03:06Z",
+    "wall_s": 0.000406622
+  },
+  "servers_per_cell": 4000,
+  "summary": {
+    "max_deviation_from_0_875": 0.011658031088082943,
+    "min_lenient_silent_accept_share": 1.0,
+    "strict_detection_rate_at_max_violation": 0.8866580310880829
+  }
+}
