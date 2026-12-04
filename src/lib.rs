@@ -49,6 +49,7 @@ pub mod crashfloor;
 pub mod benignreject;
 pub mod outputcheck;
 pub mod stalewindow;
+pub mod clusterpower;
 
 use serde::{Deserialize, Serialize};
 

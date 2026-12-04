@@ -417,3 +417,13 @@ Expected: never-refresh stale call share lies in [0.70, 0.82] (analytic expectat
 Falsifier: the never-refresh stale call share falls outside 0.70-0.82, or the ordering never > ttl > notify fails on any seed.
 Run: cargo run --locked -q --release -- stalewindow --seed 7 --n 2000 --out results/1757-stalewindow.json
 Note: sessions are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-04T19:33:08Z clusterpower proposal:0aef7d465989312382e86c886c18d84a893d0e15600de6140110637b7845edb1
+
+Hypothesis: with 9 frameworks, 18 models with Beta-distributed success rates (mean 0.23, sd 0.25), 45 scenarios per model-framework cell and no true framework effect, the pooled chi-squared test (df 8, 5% level) rejects at most 2% of 2000 seeded replicates in the fully crossed design (conservative, since shared models remove between-model variance from the framework contrast), rejects at least 20% when each framework draws its own random 6 models (anti-conservative), and the model-blocked permutation test stays within 0.03 of 5% in both designs.
+
+Metric: /crossed/cell_test_false_reject_rate.
+Expected: crossed-design pooled chi-squared false-reject rate at most 0.02; subset-design rate at least 0.20.
+Falsifier: crossed-design pooled chi-squared false-reject rate above 0.02, or subset-design rate below 0.20, or blocked permutation test false-reject rate outside 0.02-0.08 in either design.
+Run: cargo run --locked -q --release -- clusterpower --seed 7 --n 2000 --out results/1759-clusterpower.json
+Note: outcomes are synthetic by construction (SIMULATED); no framework or model is contacted. Blocked test: permute cell success counts among the cells of each model (framework assignment of cells fixed), 199 permutations, reject at p <= 0.05.

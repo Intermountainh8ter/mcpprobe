@@ -1,0 +1,45 @@
+{
+  "config": {
+    "beta_a": 0.42172800000000005,
+    "beta_b": 1.411872,
+    "beta_mean": 0.23,
+    "beta_sd": 0.25,
+    "chi2_df8_critical_5pct": 15.507313055865453,
+    "frameworks": 9,
+    "models": 18,
+    "permutations": 199,
+    "replicates": 2000,
+    "scenarios_per_cell": 45,
+    "subset_models_per_framework": 6
+  },
+  "crossed": {
+    "blocked_perm_false_reject_rate": 0.0485,
+    "cell_test_false_reject_rate": 0.0045
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- clusterpower --seed 7 --n 2000 --out results/1759-clusterpower.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T19:33:29Z",
+    "wall_s": 1.489028681
+  },
+  "subset": {
+    "blocked_perm_false_reject_rate": 0.0545,
+    "cell_test_false_reject_rate": 0.9895
+  },
+  "summary": {
+    "crossed_blocked_perm_false_reject_rate": 0.0485,
+    "crossed_cell_test_false_reject_rate": 0.0045,
+    "mean_model_success_rate": 0.22869784777892213,
+    "subset_blocked_perm_false_reject_rate": 0.0545,
+    "subset_cell_test_false_reject_rate": 0.9895
+  }
+}

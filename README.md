@@ -397,3 +397,7 @@ On 4000 seeded synthetic servers per cell, a strict outputSchema-validating clie
 ### stalewindow (SIMULATED, iter 1757)
 
 Sessions of 200 calls, definition change probability 0.02 per call, 2000 sessions, seed 7. Share of calls made against a stale cached definition: never-refresh 0.75346, TTL-10 0.083345, notification with 3-call lag 0.057025; ordering never > ttl > notify held on all 10 seeds checked. Source: `results/1757-stalewindow.json`. Reproduce: `cargo run --locked -q --release -- stalewindow --seed 7 --n 2000 --out results/1757-stalewindow.json`.
+
+### clusterpower (SIMULATED, iter 1759)
+
+9 frameworks, 18 models with Beta-distributed success rates (mean 0.23, sd 0.25), 45 scenarios per cell, no framework effect, 2000 replicates, seed 7. False-reject rate of the pooled cell-level chi-squared test (df 8, 5% level): 0.0045 in the fully crossed design and 0.9895 when each framework draws its own 6 models. The model-blocked permutation test (199 permutations): 0.0485 crossed and 0.0545 subset. Source: `results/1759-clusterpower.json`. Reproduce: `cargo run --locked -q --release -- clusterpower --seed 7 --n 2000 --out results/1759-clusterpower.json`.
