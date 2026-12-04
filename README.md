@@ -401,3 +401,7 @@ Sessions of 200 calls, definition change probability 0.02 per call, 2000 session
 ### clusterpower (SIMULATED, iter 1759)
 
 9 frameworks, 18 models with Beta-distributed success rates (mean 0.23, sd 0.25), 45 scenarios per cell, no framework effect, 2000 replicates, seed 7. False-reject rate of the pooled cell-level chi-squared test (df 8, 5% level): 0.0045 in the fully crossed design and 0.9895 when each framework draws its own 6 models. The model-blocked permutation test (199 permutations): 0.0485 crossed and 0.0545 subset. Source: `results/1759-clusterpower.json`. Reproduce: `cargo run --locked -q --release -- clusterpower --seed 7 --n 2000 --out results/1759-clusterpower.json`.
+
+## Scanner recapture (SIMULATED)
+
+`mcpprobe scanner-recapture` draws synthetic servers (1500 per replicate, 2000 replicates, prevalence 0.2) and two scanners that never flag a safe server. With a shared Beta detectability (mean 0.5, sd 0.2) the Lincoln-Petersen estimate of the true-risky count has a mean relative error of -0.135 (analytic -0.138); with constant detectability 0.5 it is 0.0016 (`results/1768-scannerrecapturebeta.json`, `/recapture`). Synthetic only: no real scanner is measured.

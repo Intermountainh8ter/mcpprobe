@@ -48,6 +48,7 @@ pub mod depthfloor;
 pub mod crashfloor;
 pub mod benignreject;
 pub mod outputcheck;
+pub mod scannerrecapture;
 pub mod stalewindow;
 pub mod clusterpower;
 

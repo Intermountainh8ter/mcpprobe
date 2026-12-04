@@ -1,0 +1,39 @@
+{
+  "config": {
+    "detect_mean": 0.5,
+    "detect_sd": 0.2,
+    "false_flags": 0,
+    "prevalence": 0.2,
+    "replicates": 2000,
+    "servers": 1500
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- scanner-recapture --seed 11 --n 1500 --reps 2000 --out results/1768-scannerrecapturebeta.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      11
+    ],
+    "started_at": "2026-12-04T20:37:09Z",
+    "wall_s": 0.117622809
+  },
+  "recapture": {
+    "analytic_heterogeneous_rel_error": -0.13793103448275867,
+    "heterogeneous_rel_error_sd": 0.04334306040972437,
+    "heterogeneous_skipped": 0,
+    "homogeneous_rel_error_sd": 0.059492160444293535,
+    "homogeneous_skipped": 0,
+    "lincoln_petersen_rel_error_heterogeneous": -0.13497026129466969,
+    "lincoln_petersen_rel_error_homogeneous": 0.0015870304830309608
+  },
+  "summary": {
+    "analytic_heterogeneous_rel_error": -0.13793103448275867,
+    "heterogeneous_mean_rel_error": -0.13497026129466969,
+    "homogeneous_mean_rel_error": 0.0015870304830309608
+  }
+}

@@ -427,3 +427,13 @@ Expected: crossed-design pooled chi-squared false-reject rate at most 0.02; subs
 Falsifier: crossed-design pooled chi-squared false-reject rate above 0.02, or subset-design rate below 0.20, or blocked permutation test false-reject rate outside 0.02-0.08 in either design.
 Run: cargo run --locked -q --release -- clusterpower --seed 7 --n 2000 --out results/1759-clusterpower.json
 Note: outcomes are synthetic by construction (SIMULATED); no framework or model is contacted. Blocked test: permute cell success counts among the cells of each model (framework assignment of cells fixed), 199 permutations, reject at p <= 0.05.
+
+## 2026-12-04T20:37:00Z scannerrecapturebeta proposal:0273b25ab0d20767a0fc629a605d460679f24f097e17414b2db826ea85a12109
+
+Hypothesis: with 1500 synthetic servers per replicate, true-risk prevalence 0.20, and two scanners with no false flags whose per-server detection probability is a shared Beta draw (mean 0.50, sd 0.20) independent across scanners given that draw, the mean relative error of the Lincoln-Petersen estimate of the true-risky count over 2000 replicates lies between -0.18 and -0.09 (analytic expectation about -0.14), while with constant detection probability 0.50 the mean relative error has absolute value below 0.03.
+
+Metric: /recapture/lincoln_petersen_rel_error_heterogeneous.
+Expected: heterogeneous-detection mean relative error lies in [-0.18, -0.09]; homogeneous-detection mean relative error has absolute value below 0.03.
+Falsifier: heterogeneous mean relative error outside -0.18 to -0.09, or homogeneous mean relative error with absolute value at or above 0.03.
+Run: cargo run --locked -q --release -- scanner-recapture --seed 11 --n 1500 --reps 2000 --out results/1768-scannerrecapturebeta.json
+Note: servers and scanners are synthetic by construction (SIMULATED); no server is contacted. Replicates with zero overlap are skipped and counted.
