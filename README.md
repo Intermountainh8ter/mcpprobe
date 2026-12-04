@@ -405,3 +405,9 @@ Sessions of 200 calls, definition change probability 0.02 per call, 2000 session
 ## Scanner recapture (SIMULATED)
 
 `mcpprobe scanner-recapture` draws synthetic servers (1500 per replicate, 2000 replicates, prevalence 0.2) and two scanners that never flag a safe server. With a shared Beta detectability (mean 0.5, sd 0.2) the Lincoln-Petersen estimate of the true-risky count has a mean relative error of -0.135 (analytic -0.138); with constant detectability 0.5 it is 0.0016 (`results/1768-scannerrecapturebeta.json`, `/recapture`). Synthetic only: no real scanner is measured.
+
+## Scanner PPV at low prevalence (SIMULATED)
+
+`scanner-ppv-sim` draws synthetic servers (prevalence 0.002) and a scanner with recall 0.60 and false-flag rate 0.01, then reports positive predictive value, flagged rate and the Rogan-Gladen corrected prevalence. Pre-registered in `preregistration_additions.md` (scannerppv). Results: `results/1773-scannerppv.json`.
+
+Seed 7, 200000 servers: PPV 0.10251542477456099 (closed form 0.10733452593917708), flagged rate 0.010535 (5.2675 times the true prevalence), Rogan-Gladen corrected prevalence 0.0009067796610169476 against a true 0.002. The corrected-prevalence part of the hypothesis is refuted for this seed (outside the pre-registered 0.0014-0.0026 band); the PPV and flagged-rate parts held. The observed prevalence in this draw was 0.00184, and the corrected estimate's sampling noise at this size is large relative to a prevalence this low.

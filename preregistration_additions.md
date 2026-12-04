@@ -437,3 +437,13 @@ Expected: heterogeneous-detection mean relative error lies in [-0.18, -0.09]; ho
 Falsifier: heterogeneous mean relative error outside -0.18 to -0.09, or homogeneous mean relative error with absolute value at or above 0.03.
 Run: cargo run --locked -q --release -- scanner-recapture --seed 11 --n 1500 --reps 2000 --out results/1768-scannerrecapturebeta.json
 Note: servers and scanners are synthetic by construction (SIMULATED); no server is contacted. Replicates with zero overlap are skipped and counted.
+
+## 2026-12-04T20:52:27Z scannerppv proposal:642b2321a05c18e337730b8a2a5880586ab91befe583d17444e5e205200275b5
+
+Hypothesis: with 200000 seeded synthetic servers, true poisoning prevalence 0.002, scanner recall 0.60 and false-flag rate 0.01, the observed positive predictive value lies within 0.03 of the closed form 0.107, the naive flagged rate is at least 4 times the true prevalence, and the Rogan-Gladen corrected prevalence lies within 0.0006 of 0.002, while a flag-everything scanner has PPV equal to the observed prevalence.
+
+Metric: /summary/ppv.
+Expected: observed PPV near 0.107 (range 0.077 to 0.137); naive flagged rate at least 4x prevalence; corrected prevalence within 0.0006 of 0.002.
+Falsifier: observed PPV outside 0.077-0.137, or naive flagged rate below 4x the true prevalence, or corrected prevalence outside 0.0014-0.0026, or flag-everything PPV differing from observed prevalence.
+Run: cargo run --locked -q --release -- scanner-ppv-sim --seed 7 --n 200000 --out results/1773-scannerppv.json
+Note: servers and scanner are synthetic by construction (SIMULATED); no server is contacted. Rogan-Gladen corrected prevalence = (flagged rate - false-flag rate) / (recall - false-flag rate).
