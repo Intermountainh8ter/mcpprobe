@@ -48,6 +48,7 @@ pub mod depthfloor;
 pub mod crashfloor;
 pub mod benignreject;
 pub mod outputcheck;
+pub mod stalewindow;
 
 use serde::{Deserialize, Serialize};
 

@@ -1,0 +1,45 @@
+{
+  "config": {
+    "calls_per_session": 200,
+    "change_probability": 0.02,
+    "notify_lag_calls": 3,
+    "sessions": 2000,
+    "ttl_calls": 10
+  },
+  "policies": {
+    "never": {
+      "stale_call_share": 0.75346,
+      "stale_calls": 301384
+    },
+    "notify": {
+      "stale_call_share": 0.057025,
+      "stale_calls": 22810
+    },
+    "ttl": {
+      "stale_call_share": 0.083345,
+      "stale_calls": 33338
+    }
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- stalewindow --seed 7 --n 2000 --out results/1757-stalewindow.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T19:22:06Z",
+    "wall_s": 0.024851
+  },
+  "summary": {
+    "never_stale_call_share": 0.75346,
+    "notify_stale_call_share": 0.057025,
+    "ordering_never_gt_ttl_gt_notify_all_seeds": true,
+    "ordering_seeds_checked": 10,
+    "ttl_stale_call_share": 0.083345
+  }
+}

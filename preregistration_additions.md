@@ -407,3 +407,13 @@ Expected: strict-validator detection rate of violating responses at v=0.40 lies 
 Falsifier: any cell whose strict detection rate deviates from 0.875 by more than 0.03, or a lenient-client silent-accept share below 1.0 for violating responses.
 Run: cargo run --locked -q --release -- outputcheck --seed 7 --n 4000 --out results/1739-outputcheck.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-04T19:21:37Z stalewindow proposal:7456cfa02c33446a90c618f7e52e4c58416a5f6b705358601425be5de8fa5e91
+
+Hypothesis: in seeded synthetic sessions of 200 calls where the tool definition changes with probability 0.02 per call, a never-refresh client makes between 70% and 82% of its calls against a stale definition, a TTL-10 client makes under 10%, and a notification client with a 3-call lag makes under 8%; the ordering never > ttl > notify holds for every seed.
+
+Metric: /policies/never/stale_call_share.
+Expected: never-refresh stale call share lies in [0.70, 0.82] (analytic expectation about 0.76).
+Falsifier: the never-refresh stale call share falls outside 0.70-0.82, or the ordering never > ttl > notify fails on any seed.
+Run: cargo run --locked -q --release -- stalewindow --seed 7 --n 2000 --out results/1757-stalewindow.json
+Note: sessions are synthetic by construction (SIMULATED); no server is contacted.

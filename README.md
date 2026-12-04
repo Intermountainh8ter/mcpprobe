@@ -393,3 +393,7 @@ On 4000 seeded synthetic servers per cell, the false-rejection rate of a benign-
 ### outputcheck (SIMULATED, iteration 1739)
 
 On 4000 seeded synthetic servers per cell, a strict outputSchema-validating client detected 0.8866580310880829 of violating responses at violation probability 0.40, with a maximum deviation of 0.011658031088082943 from 0.875 across cells; a lenient client silently accepted a share of 1.0 of violating responses (`results/1739-outputcheck.json`). Servers are synthetic; no real server was contacted.
+
+### stalewindow (SIMULATED, iter 1757)
+
+Sessions of 200 calls, definition change probability 0.02 per call, 2000 sessions, seed 7. Share of calls made against a stale cached definition: never-refresh 0.75346, TTL-10 0.083345, notification with 3-call lag 0.057025; ordering never > ttl > notify held on all 10 seeds checked. Source: `results/1757-stalewindow.json`. Reproduce: `cargo run --locked -q --release -- stalewindow --seed 7 --n 2000 --out results/1757-stalewindow.json`.
