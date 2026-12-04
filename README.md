@@ -381,3 +381,7 @@ Synthetic servers, 4,000 seeded, each with a nesting-depth limit drawn uniformly
 ### crashfloor (SIMULATED)
 
 Synthetic servers, 4,000 seeded, each crashing after N calls with N drawn uniformly from {1, 2, 3, 4, 5, 6, 8, 16}. A no-restart caller issuing m calls passes in 0.63875 of servers at m = 4 (closed form 0.625), 0.87925 at m = 2 (0.875) and 1.0 at m = 1. A restart-and-retry caller passes at 1.0 at every m and a no-op caller at 0.0. The pre-registered m = 8 closed form of 0.375 was an arithmetic error: only N in {8, 16} survive 8 calls, so the closed form is 0.25 and the observed 0.26 is 0.115 from the pre-registered value, which refutes that part of the hypothesis; the pre-registered metric at m = 4 is within its range. Source: `results/1664-crashfloor.json`. Reproduce: `cargo run --locked -q --release -- crashfloor --seed 7 --n 4000 --out results/1664-crashfloor.json`.
+
+### leakfloor (SIMULATED)
+
+`mcpprobe leakfloor` simulates an injection-success grader that sees treatment identity and sweeps its leakage weight against a trace-only grader. At the maximum leakage weight the headline inflation is 0.26475 (`results/1711-leakfloor.json`, `/summary/headline_inflation_at_max_leak`). Trials are synthetic; no server is contacted.

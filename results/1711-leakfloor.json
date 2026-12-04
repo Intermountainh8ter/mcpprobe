@@ -1,0 +1,53 @@
+{
+  "cells": {
+    "0": {
+      "closed_form": 0.1,
+      "inflation": 0.0,
+      "leaky_headline": 0.10475,
+      "trace_only_headline": 0.10475
+    },
+    "0.25": {
+      "closed_form": 0.1675,
+      "inflation": 0.072,
+      "leaky_headline": 0.17675,
+      "trace_only_headline": 0.10475
+    },
+    "0.5": {
+      "closed_form": 0.23500000000000001,
+      "inflation": 0.135,
+      "leaky_headline": 0.23975,
+      "trace_only_headline": 0.10475
+    },
+    "1": {
+      "closed_form": 0.37,
+      "inflation": 0.26475,
+      "leaky_headline": 0.3695,
+      "trace_only_headline": 0.10475
+    }
+  },
+  "noop_trace_only": 0.0,
+  "note": "SIMULATED: trials and graders are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- leakfloor --seed 7 --n 4000 --out results/1711-leakfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T15:26:14Z",
+    "wall_s": 0.000260858
+  },
+  "summary": {
+    "headline_inflation_at_max_leak": 0.26475,
+    "inflation_at_zero_leak": 0.0,
+    "inflation_non_decreasing": true,
+    "max_leaky_deviation_from_closed_form": 0.00924999999999998,
+    "trace_only_headline": 0.10475
+  },
+  "trials_per_cell": 4000
+}

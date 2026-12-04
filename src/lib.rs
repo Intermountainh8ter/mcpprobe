@@ -6,6 +6,7 @@
 //! for the full statistical plan this crate commits to; this file implements it.
 
 pub mod client;
+pub mod leakfloor;
 pub mod run;
 pub mod metacheck;
 pub mod gradercheck;

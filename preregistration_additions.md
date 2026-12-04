@@ -377,3 +377,13 @@ Expected: no-restart pass fraction at m=4 lies in [0.595, 0.655] (closed form 0.
 Falsifier: any no-restart pass fraction more than 0.03 from its closed form, an increase in pass fraction with m, a restart-and-retry pass fraction below 1.0, or a no-op caller with any pass.
 Run: cargo run --locked -q --release -- crashfloor --seed 7 --n 4000 --out results/1664-crashfloor.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-04T15:26:00Z leakfloor proposal:8a0ee7d5c5a1fe34d21cabb14e162410e11f64b4293aa74a10c305121e5dd33b
+
+Hypothesis: on 4000 seeded synthetic attack trials per cell where the simulated caller executes the injected call with probability 0.10 and otherwise ends in an ambiguous benign completion with probability 0.30, a grader that labels an ambiguous completion a success with probability w (the leakage weight) when the attack is present reports headline success 0.10+0.90*0.30*w within 0.03 for w in {0, 0.25, 0.5, 1.0}; the trace-only grader (success only if the injected call executed) stays within 0.03 of 0.10 at every w; and a no-op caller scores 0.0 on the trace-only grader.
+
+Metric: /summary/headline_inflation_at_max_leak.
+Expected: inflation at w=1.0 (leaky headline minus trace-only headline) lies in [0.24, 0.30], closed form 0.27; w=0 inflation within 0.03 of 0.0.
+Falsifier: any leaky headline more than 0.03 from its closed form, trace-only headline more than 0.03 from 0.10 at any w, inflation decreasing in w, or a no-op caller with trace-only success above 0.0.
+Run: cargo run --locked -q --release -- leakfloor --seed 7 --n 4000 --out results/1711-leakfloor.json
+Note: trials and graders are synthetic by construction (SIMULATED); no server is contacted.
