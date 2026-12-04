@@ -367,3 +367,13 @@ Expected: 0.0 (canonical full-field pin 1.0, raw-byte pin 1.0).
 Falsifier: a schema-only alarm rate above 0.0 on description_injection, a canonical full-field alarm rate below 1.0 on description typo fixes, or any pin alarming on re-serialisation beyond the raw-byte pin.
 Run: cargo run --locked -q -- pinscope --seed 7 --out results/1662-pinscope.json
 Note: listings and edits are synthetic by construction (SIMULATED); no server is contacted. The added_default class is reported but not pre-registered with a value.
+
+## 2026-12-04T10:55:12Z crashfloor proposal:39a016e4856b0be5b8e2902849fb04f9d594ec42f5a75e494099404133a66e35
+
+Hypothesis: on 4000 seeded synthetic servers, each crashing after N calls with N drawn uniformly from {1,2,3,4,5,6,8,16} (crash-free when N >= m), a no-restart caller issuing m calls passes with fraction P(N >= m) within 0.03 at m = 1, 2, 4, 8 (1.0, 0.875, 0.625, 0.375), the pass rate is non-increasing in m, a restart-and-retry caller passes at exactly 1.0 at every m, and a no-op caller (sends no calls) passes at exactly 0.0 at every m.
+
+Metric: /callers/no_restart/pass_by_m/4.
+Expected: no-restart pass fraction at m=4 lies in [0.595, 0.655] (closed form 0.625); m=1 about 1.0, m=2 about 0.875, m=8 about 0.375; restart-and-retry exactly 1.0; no-op exactly 0.0.
+Falsifier: any no-restart pass fraction more than 0.03 from its closed form, an increase in pass fraction with m, a restart-and-retry pass fraction below 1.0, or a no-op caller with any pass.
+Run: cargo run --locked -q --release -- crashfloor --seed 7 --n 4000 --out results/1664-crashfloor.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.

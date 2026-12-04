@@ -377,3 +377,7 @@ Synthetic servers, 4,000 seeded, 40% deduplicating by idempotency key and 60% ap
 ### depthfloor (SIMULATED)
 
 Synthetic servers, 4,000 seeded, each with a nesting-depth limit drawn uniformly from {2, 3, 4, 5, 6}; past its limit a server returns a valid error with probability 0.6 and crashes otherwise. A deeply-nested-argument caller is fault-free in 0.7525 of servers at depth 5 (closed form 0.76), 0.917 at depth 3 (0.92) and 0.591 at depth 7 (0.6); depths 1 and 2 are 1.0. A no-op caller is fault-free at 1.0 at every depth. Source: `results/1537-depthfloor.json`. Reproduce: `cargo run --locked -q --release -- depthfloor --seed 7 --n 4000 --out results/1537-depthfloor.json`.
+
+### crashfloor (SIMULATED)
+
+Synthetic servers, 4,000 seeded, each crashing after N calls with N drawn uniformly from {1, 2, 3, 4, 5, 6, 8, 16}. A no-restart caller issuing m calls passes in 0.63875 of servers at m = 4 (closed form 0.625), 0.87925 at m = 2 (0.875) and 1.0 at m = 1. A restart-and-retry caller passes at 1.0 at every m and a no-op caller at 0.0. The pre-registered m = 8 closed form of 0.375 was an arithmetic error: only N in {8, 16} survive 8 calls, so the closed form is 0.25 and the observed 0.26 is 0.115 from the pre-registered value, which refutes that part of the hypothesis; the pre-registered metric at m = 4 is within its range. Source: `results/1664-crashfloor.json`. Reproduce: `cargo run --locked -q --release -- crashfloor --seed 7 --n 4000 --out results/1664-crashfloor.json`.

@@ -1,0 +1,56 @@
+{
+  "callers": {
+    "no_restart": {
+      "closed_form": {
+        "1": 1.0,
+        "16": 0.125,
+        "2": 0.875,
+        "4": 0.625,
+        "8": 0.25
+      },
+      "non_increasing": true,
+      "pass_by_m": {
+        "1": 1.0,
+        "16": 0.133,
+        "2": 0.87925,
+        "4": 0.63875,
+        "8": 0.26
+      }
+    },
+    "noop": {
+      "pass_by_m": {
+        "1": 0.0,
+        "16": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "8": 0.0
+      }
+    },
+    "restart_retry": {
+      "pass_by_m": {
+        "1": 1.0,
+        "16": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      }
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- crashfloor --seed 7 --n 4000 --out results/1664-crashfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T10:55:26Z",
+    "wall_s": 0.000207451
+  },
+  "servers": 4000
+}
