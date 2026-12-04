@@ -447,3 +447,13 @@ Expected: observed PPV near 0.107 (range 0.077 to 0.137); naive flagged rate at 
 Falsifier: observed PPV outside 0.077-0.137, or naive flagged rate below 4x the true prevalence, or corrected prevalence outside 0.0014-0.0026, or flag-everything PPV differing from observed prevalence.
 Run: cargo run --locked -q --release -- scanner-ppv-sim --seed 7 --n 200000 --out results/1773-scannerppv.json
 Note: servers and scanner are synthetic by construction (SIMULATED); no server is contacted. Rogan-Gladen corrected prevalence = (flagged rate - false-flag rate) / (recall - false-flag rate).
+
+## 2026-12-04T21:19:30Z scanner-prevalence-sweep proposal:da5e0985b8f1c404630b596b5f1a9406b152d6c26f78d3148f77c656fa4c76b1
+
+Hypothesis: with recall 0.90, false-flag rate 0.01 and 200000 seeded synthetic servers per cell, observed PPV at prevalence 0.0012 lies within 0.03 of the closed form 0.098, PPV exceeds 0.5 only at prevalence of at least 0.01, and observed true hits per 1,672 servers at 0.0012 is under 3.
+
+Metric: /summary/ppv_at_0_0012.
+Expected: PPV at prevalence 0.0012 near 0.098 (range 0.068 to 0.128); PPV below 0.5 at every prevalence under 0.01.
+Falsifier: observed PPV at prevalence 0.0012 outside 0.068-0.128, or PPV at or above 0.5 at any prevalence below 0.01, or expected true hits per 1,672 servers at 0.0012 of 3 or more.
+Run: cargo run --locked -q --release -- scanner-prevalence-sweep --seed 7 --n 200000 --out results/1781-prevsweep.json
+Note: servers and scanner are synthetic by construction (SIMULATED); no server is contacted. Prevalence grid: 0.0005, 0.001, 0.0012, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2. True hits per 1,672 servers = 1672 x observed (true positives / n).

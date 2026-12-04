@@ -1,0 +1,121 @@
+{
+  "cells": [
+    {
+      "closed_form_ppv": 0.0430828147438966,
+      "false_positives": 1892,
+      "poisoned": 95,
+      "ppv": 0.043961596766043456,
+      "prevalence": 0.0005,
+      "true_hits_per_1672": 0.72732,
+      "true_positives": 87
+    },
+    {
+      "closed_form_ppv": 0.08264462809917356,
+      "false_positives": 1992,
+      "poisoned": 224,
+      "ppv": 0.08957952468007313,
+      "prevalence": 0.001,
+      "true_hits_per_1672": 1.63856,
+      "true_positives": 196
+    },
+    {
+      "closed_form_ppv": 0.09757860498735092,
+      "false_positives": 2005,
+      "poisoned": 242,
+      "ppv": 0.09521660649819494,
+      "prevalence": 0.0012,
+      "true_hits_per_1672": 1.76396,
+      "true_positives": 211
+    },
+    {
+      "closed_form_ppv": 0.15280135823429541,
+      "false_positives": 2073,
+      "poisoned": 390,
+      "ppv": 0.14621087314662273,
+      "prevalence": 0.002,
+      "true_hits_per_1672": 2.9678,
+      "true_positives": 355
+    },
+    {
+      "closed_form_ppv": 0.31141868512110726,
+      "false_positives": 1893,
+      "poisoned": 1007,
+      "ppv": 0.3253741981468282,
+      "prevalence": 0.005,
+      "true_hits_per_1672": 7.63268,
+      "true_positives": 913
+    },
+    {
+      "closed_form_ppv": 0.4761904761904762,
+      "false_positives": 1960,
+      "poisoned": 2009,
+      "ppv": 0.478584729981378,
+      "prevalence": 0.01,
+      "true_hits_per_1672": 15.03964,
+      "true_positives": 1799
+    },
+    {
+      "closed_form_ppv": 0.6474820143884893,
+      "false_positives": 1963,
+      "poisoned": 4053,
+      "ppv": 0.6470693994965839,
+      "prevalence": 0.02,
+      "true_hits_per_1672": 30.08764,
+      "true_positives": 3599
+    },
+    {
+      "closed_form_ppv": 0.8256880733944955,
+      "false_positives": 1949,
+      "poisoned": 10050,
+      "ppv": 0.8225277727189947,
+      "prevalence": 0.05,
+      "true_hits_per_1672": 75.51588,
+      "true_positives": 9033
+    },
+    {
+      "closed_form_ppv": 0.9090909090909092,
+      "false_positives": 1768,
+      "poisoned": 20013,
+      "ppv": 0.910958904109589,
+      "prevalence": 0.1,
+      "true_hits_per_1672": 151.21568,
+      "true_positives": 18088
+    },
+    {
+      "closed_form_ppv": 0.9574468085106382,
+      "false_positives": 1581,
+      "poisoned": 39900,
+      "ppv": 0.9578287543344892,
+      "prevalence": 0.2,
+      "true_hits_per_1672": 300.19924,
+      "true_positives": 35909
+    }
+  ],
+  "config": {
+    "false_flag_rate": 0.01,
+    "marketplace_size": 1672,
+    "recall": 0.9,
+    "servers_per_cell": 200000
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- scanner-prevalence-sweep --seed 7 --n 200000 --out results/1781-prevsweep.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T21:19:48Z",
+    "wall_s": 0.01507055
+  },
+  "summary": {
+    "closed_form_ppv_at_0_0012": 0.09757860498735092,
+    "ppv_at_0_0012": 0.09521660649819494,
+    "ppv_below_half_under_0_01": true,
+    "true_hits_per_1672_at_0_0012": 1.76396
+  }
+}

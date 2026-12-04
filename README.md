@@ -411,3 +411,9 @@ Sessions of 200 calls, definition change probability 0.02 per call, 2000 session
 `scanner-ppv-sim` draws synthetic servers (prevalence 0.002) and a scanner with recall 0.60 and false-flag rate 0.01, then reports positive predictive value, flagged rate and the Rogan-Gladen corrected prevalence. Pre-registered in `preregistration_additions.md` (scannerppv). Results: `results/1773-scannerppv.json`.
 
 Seed 7, 200000 servers: PPV 0.10251542477456099 (closed form 0.10733452593917708), flagged rate 0.010535 (5.2675 times the true prevalence), Rogan-Gladen corrected prevalence 0.0009067796610169476 against a true 0.002. The corrected-prevalence part of the hypothesis is refuted for this seed (outside the pre-registered 0.0014-0.0026 band); the PPV and flagged-rate parts held. The observed prevalence in this draw was 0.00184, and the corrected estimate's sampling noise at this size is large relative to a prevalence this low.
+
+## Scanner prevalence sweep (SIMULATED)
+
+`scanner-prevalence-sweep` fixes scanner recall at 0.90 and false-flag rate at 0.01, then sweeps true prevalence over ten values from 0.0005 to 0.2 with 200000 synthetic servers per cell. Pre-registered in `preregistration_additions.md` (scanner-prevalence-sweep). Results: `results/1781-prevsweep.json`.
+
+Seed 7: PPV at prevalence 0.0012 was 0.09521660649819494 (closed form 0.09757860498735092), and true hits per 1,672 servers at that prevalence was 1.76396. PPV stayed below 0.5 at every prevalence under 0.01 (`/summary/ppv_below_half_under_0_01` is true). All three parts of the hypothesis held for this seed. Synthetic only: no real scanner is measured.

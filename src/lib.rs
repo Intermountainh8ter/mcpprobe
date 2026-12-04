@@ -50,6 +50,7 @@ pub mod benignreject;
 pub mod outputcheck;
 pub mod scannerrecapture;
 pub mod scannerppv;
+pub mod scannerprev;
 pub mod stalewindow;
 pub mod clusterpower;
 
