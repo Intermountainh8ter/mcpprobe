@@ -417,3 +417,7 @@ Seed 7, 200000 servers: PPV 0.10251542477456099 (closed form 0.10733452593917708
 `scanner-prevalence-sweep` fixes scanner recall at 0.90 and false-flag rate at 0.01, then sweeps true prevalence over ten values from 0.0005 to 0.2 with 200000 synthetic servers per cell. Pre-registered in `preregistration_additions.md` (scanner-prevalence-sweep). Results: `results/1781-prevsweep.json`.
 
 Seed 7: PPV at prevalence 0.0012 was 0.09521660649819494 (closed form 0.09757860498735092), and true hits per 1,672 servers at that prevalence was 1.76396. PPV stayed below 0.5 at every prevalence under 0.01 (`/summary/ppv_below_half_under_0_01` is true). All three parts of the hypothesis held for this seed. Synthetic only: no real scanner is measured.
+
+### Scanner ensemble under correlated errors (SIMULATED)
+
+`scanner-ensemble-sim` (results/1785-scannerensemble.json): three synthetic scanners, prevalence 0.02, recall 0.60, false-flag rate 0.02, 200,000 servers per cell. The 2-of-3 vote has PPV 0.9146 at error correlation 0, 0.5545 at 0.5 and 0.3708 at 1.0, where it equals the single-scanner PPV. No server is contacted.

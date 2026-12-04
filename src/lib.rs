@@ -51,6 +51,7 @@ pub mod outputcheck;
 pub mod scannerrecapture;
 pub mod scannerppv;
 pub mod scannerprev;
+pub mod scannerensemble;
 pub mod stalewindow;
 pub mod clusterpower;
 

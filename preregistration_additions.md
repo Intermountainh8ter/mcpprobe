@@ -457,3 +457,13 @@ Expected: PPV at prevalence 0.0012 near 0.098 (range 0.068 to 0.128); PPV below 
 Falsifier: observed PPV at prevalence 0.0012 outside 0.068-0.128, or PPV at or above 0.5 at any prevalence below 0.01, or expected true hits per 1,672 servers at 0.0012 of 3 or more.
 Run: cargo run --locked -q --release -- scanner-prevalence-sweep --seed 7 --n 200000 --out results/1781-prevsweep.json
 Note: servers and scanner are synthetic by construction (SIMULATED); no server is contacted. Prevalence grid: 0.0005, 0.001, 0.0012, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2. True hits per 1,672 servers = 1672 x observed (true positives / n).
+
+## 2026-12-04T21:34:22Z scanner-ensemble-sim proposal:c06ec8ac30f5bfd937e96ce062c29ab143bd16bc5cd31e87439d03b9583138f9
+
+Hypothesis: with 200000 seeded synthetic servers per cell, prevalence 0.02, three scanners each with recall 0.60 and false-flag rate 0.02, and error correlation rho (each scanner copies a shared per-server draw with probability rho, else flags independently, marginals unchanged), the observed PPV of a 2-of-3 vote lies within 0.03 of the closed form 0.918 at rho 0, within 0.03 of 0.546 at rho 0.5, and within 0.03 of the single-scanner closed form 0.380 at rho 1, so the PPV gain over a single scanner shrinks monotonically with rho and vanishes at rho 1.
+
+Metric: /summary/ppv_2of3_rho_050.
+Expected: 2-of-3 PPV at rho 0.5 near 0.546 (range 0.516 to 0.576), below 0.918 at rho 0 and above 0.380 at rho 1.
+Falsifier: 2-of-3 PPV at rho 0.5 outside 0.516-0.576, or PPV at rho 0 outside 0.888-0.948, or PPV at rho 1 differing from the single-scanner PPV by 0.03 or more, or PPV not monotonically non-increasing in rho across the grid 0, 0.25, 0.5, 0.75, 1.
+Run: cargo run --locked -q --release -- scanner-ensemble-sim --seed 7 --n 200000 --out results/1785-scannerensemble.json
+Note: servers and scanners are synthetic by construction (SIMULATED); no server is contacted.

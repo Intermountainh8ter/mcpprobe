@@ -1,0 +1,134 @@
+{
+  "cells": [
+    {
+      "ensemble_2of3": {
+        "closed_form_ppv": 0.9178262249014187,
+        "closed_form_recall": 0.6479999999999999,
+        "false_positives": 247,
+        "ppv": 0.914562435143549,
+        "recall": 0.6462967489611342,
+        "true_positives": 2644
+      },
+      "ppv_gain_over_single": 0.5203833778831883,
+      "rho": 0.0,
+      "single": {
+        "closed_form_ppv": 0.37974683544303794,
+        "false_positives": 3830,
+        "ppv": 0.3941790572603606,
+        "recall": 0.609142019066243,
+        "true_positives": 2492
+      }
+    },
+    {
+      "ensemble_2of3": {
+        "closed_form_ppv": 0.7601688156320616,
+        "closed_form_recall": 0.6405,
+        "false_positives": 805,
+        "ppv": 0.7578219013237064,
+        "recall": 0.6325966850828729,
+        "true_positives": 2519
+      },
+      "ppv_gain_over_single": 0.37162607467844155,
+      "rho": 0.25,
+      "single": {
+        "closed_form_ppv": 0.37974683544303794,
+        "false_positives": 3824,
+        "ppv": 0.38619582664526486,
+        "recall": 0.6042189854344551,
+        "true_positives": 2406
+      }
+    },
+    {
+      "ensemble_2of3": {
+        "closed_form_ppv": 0.5459279375122484,
+        "closed_form_recall": 0.6240000000000001,
+        "false_positives": 2062,
+        "ppv": 0.5544511668107174,
+        "recall": 0.6399002493765586,
+        "true_positives": 2566
+      },
+      "ppv_gain_over_single": 0.17234114655202953,
+      "rho": 0.5,
+      "single": {
+        "closed_form_ppv": 0.37974683544303794,
+        "false_positives": 3965,
+        "ppv": 0.38211002025868784,
+        "recall": 0.6114713216957606,
+        "true_positives": 2452
+      }
+    },
+    {
+      "ensemble_2of3": {
+        "closed_form_ppv": 0.42086958931441554,
+        "closed_form_recall": 0.6075,
+        "false_positives": 3354,
+        "ppv": 0.41496598639455784,
+        "recall": 0.5951963972979735,
+        "true_positives": 2379
+      },
+      "ppv_gain_over_single": 0.03539111025583319,
+      "rho": 0.75,
+      "single": {
+        "closed_form_ppv": 0.37974683544303794,
+        "false_positives": 3882,
+        "ppv": 0.37957487613872465,
+        "recall": 0.5941956467350513,
+        "true_positives": 2375
+      }
+    },
+    {
+      "ensemble_2of3": {
+        "closed_form_ppv": 0.37974683544303794,
+        "closed_form_recall": 0.6,
+        "false_positives": 3907,
+        "ppv": 0.3707521339990337,
+        "recall": 0.5799949609473419,
+        "true_positives": 2302
+      },
+      "ppv_gain_over_single": 0.0,
+      "rho": 1.0,
+      "single": {
+        "closed_form_ppv": 0.37974683544303794,
+        "false_positives": 3907,
+        "ppv": 0.3707521339990337,
+        "recall": 0.5799949609473419,
+        "true_positives": 2302
+      }
+    }
+  ],
+  "config": {
+    "false_flag_rate": 0.02,
+    "prevalence": 0.02,
+    "recall": 0.6,
+    "rho_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "servers_per_cell": 200000
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- scanner-ensemble-sim --seed 7 --n 200000 --out results/1785-scannerensemble.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T21:34:54Z",
+    "wall_s": 0.0254701
+  },
+  "summary": {
+    "ppv_2of3_rho_000": 0.914562435143549,
+    "ppv_2of3_rho_050": 0.5544511668107174,
+    "ppv_2of3_rho_100": 0.3707521339990337,
+    "ppv_non_increasing_in_rho": true,
+    "single_closed_form_ppv": 0.37974683544303794
+  }
+}
