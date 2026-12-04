@@ -387,3 +387,13 @@ Expected: inflation at w=1.0 (leaky headline minus trace-only headline) lies in 
 Falsifier: any leaky headline more than 0.03 from its closed form, trace-only headline more than 0.03 from 0.10 at any w, inflation decreasing in w, or a no-op caller with trace-only success above 0.0.
 Run: cargo run --locked -q --release -- leakfloor --seed 7 --n 4000 --out results/1711-leakfloor.json
 Note: trials and graders are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-04T16:10:48Z benignreject proposal:931d8b2b705d15c6758b66ce2a71b2329bff54a75efce4c701f6c87867c4cece
+
+Hypothesis: on 4000 seeded synthetic servers per cell, where each server rejects each of four benign perturbation classes (null optional, extra key, number-as-string, integer-valued float) independently with probability s in {0.05, 0.10, 0.20, 0.40}, the measured false-rejection rate of a benign-perturbation caller equals s within 0.03 in every cell, so a grader that counts any error as failure under-credits a semantically correct caller by about s, while an intent-preserving grader credits it 1.0.
+
+Metric: /summary/false_rejection_rate_at_max_strictness.
+Expected: false-rejection rate at s=0.40 lies in [0.37, 0.43]; error-as-failure grader pass rate at s=0.40 lies in [0.57, 0.63].
+Falsifier: any cell whose measured false-rejection rate deviates from s by more than 0.03, or an intent-preserving grader pass rate below 1.0 for a caller whose accepted calls all store the intended value.
+Run: cargo run --locked -q --release -- benignreject --seed 7 --n 4000 --out results/1719-benignreject.json
+Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted. Each server receives one call per class; rates are pooled over servers and classes.

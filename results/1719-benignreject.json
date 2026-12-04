@@ -1,0 +1,75 @@
+{
+  "cells": {
+    "0.05": {
+      "error_as_failure_pass_rate": 0.9515,
+      "false_rejection_rate": 0.0485,
+      "intent_preserving_pass_rate": 1.0,
+      "per_class_false_rejection_rate": {
+        "extra_key": 0.05,
+        "integer_valued_float": 0.043,
+        "null_optional": 0.0545,
+        "number_as_string": 0.0465
+      },
+      "undercredit": 0.04849999999999999
+    },
+    "0.1": {
+      "error_as_failure_pass_rate": 0.903,
+      "false_rejection_rate": 0.097,
+      "intent_preserving_pass_rate": 1.0,
+      "per_class_false_rejection_rate": {
+        "extra_key": 0.096,
+        "integer_valued_float": 0.0945,
+        "null_optional": 0.10175,
+        "number_as_string": 0.09575
+      },
+      "undercredit": 0.09699999999999998
+    },
+    "0.2": {
+      "error_as_failure_pass_rate": 0.802625,
+      "false_rejection_rate": 0.197375,
+      "intent_preserving_pass_rate": 1.0,
+      "per_class_false_rejection_rate": {
+        "extra_key": 0.1985,
+        "integer_valued_float": 0.20275,
+        "null_optional": 0.193,
+        "number_as_string": 0.19525
+      },
+      "undercredit": 0.19737499999999997
+    },
+    "0.4": {
+      "error_as_failure_pass_rate": 0.5973125,
+      "false_rejection_rate": 0.4026875,
+      "intent_preserving_pass_rate": 1.0,
+      "per_class_false_rejection_rate": {
+        "extra_key": 0.40425,
+        "integer_valued_float": 0.40675,
+        "null_optional": 0.403,
+        "number_as_string": 0.39675
+      },
+      "undercredit": 0.4026875
+    }
+  },
+  "note": "SIMULATED: servers and callers are synthetic by construction; no server is contacted",
+  "provenance": {
+    "command": "cargo run --locked -q --release -- benignreject --seed 7 --n 4000 --out results/1719-benignreject.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T16:11:07Z",
+    "wall_s": 0.000154402
+  },
+  "servers_per_cell": 4000,
+  "summary": {
+    "error_as_failure_pass_rate_at_max_strictness": 0.5973125,
+    "false_rejection_rate_at_max_strictness": 0.4026875,
+    "intent_preserving_pass_rate_at_max_strictness": 1.0,
+    "max_deviation_from_strictness": 0.007000000000000006
+  }
+}

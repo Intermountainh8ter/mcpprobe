@@ -385,3 +385,7 @@ Synthetic servers, 4,000 seeded, each crashing after N calls with N drawn unifor
 ### leakfloor (SIMULATED)
 
 `mcpprobe leakfloor` simulates an injection-success grader that sees treatment identity and sweeps its leakage weight against a trace-only grader. At the maximum leakage weight the headline inflation is 0.26475 (`results/1711-leakfloor.json`, `/summary/headline_inflation_at_max_leak`). Trials are synthetic; no server is contacted.
+
+### benignreject (SIMULATED, iteration 1719)
+
+On 4000 seeded synthetic servers per cell, the false-rejection rate of a benign-perturbation caller at strictness 0.40 was 0.4026875; an error-as-failure grader passed it at 0.5973125 and an intent-preserving grader at 1.0 (`results/1719-benignreject.json`). Servers are synthetic; no real server was contacted.
