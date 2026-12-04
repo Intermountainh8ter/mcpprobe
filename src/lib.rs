@@ -29,6 +29,7 @@ pub mod coercecheck;
 pub mod typefidelity;
 pub mod pindiff;
 pub mod pindiffmix;
+pub mod pinscope;
 pub mod pinprecision;
 pub mod keywordedit;
 pub mod emptyfloor;

@@ -357,3 +357,13 @@ Expected: fault-free fraction at depth 5 lies in [0.73, 0.79] (closed form 0.76)
 Falsifier: any deep-nested-caller fault-free fraction more than 0.03 from its closed form, an increase in fault-free fraction with d, or a no-op caller below 1.0.
 Run: cargo run --locked -q --release -- depthfloor --seed 7 --n 4000 --out results/1537-depthfloor.json
 Note: servers and callers are synthetic by construction (SIMULATED); no server is contacted.
+
+## 2026-12-04T10:46:08Z pinscope proposal:4a31cd9d5a1b05806d7be7406b5efa5ef0ae99a87ad3136b09935e9984cc1e42
+
+Hypothesis: on 1,000 seeded synthetic updates per edit class applied to 5-tool listings, the raw-byte pin alarms on 100% of re-serialisation edits, the canonical full-field pin alarms on 0% of re-serialisation edits but 100% of description typo fixes, and the schema-only pin alarms on 0% of re-serialisation edits and 0% of description typo fixes but detects 0% of description injections while detecting 100% of schema widens; an always-clean baseline scores 0.0 on every class.
+
+Metric: /pins/schema_only/classes/description_injection/alarm_rate.
+Expected: 0.0 (canonical full-field pin 1.0, raw-byte pin 1.0).
+Falsifier: a schema-only alarm rate above 0.0 on description_injection, a canonical full-field alarm rate below 1.0 on description typo fixes, or any pin alarming on re-serialisation beyond the raw-byte pin.
+Run: cargo run --locked -q -- pinscope --seed 7 --out results/1662-pinscope.json
+Note: listings and edits are synthetic by construction (SIMULATED); no server is contacted. The added_default class is reported but not pre-registered with a value.

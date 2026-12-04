@@ -1,0 +1,98 @@
+{
+  "n_per_class": 1000,
+  "note": "SIMULATED: listings and edits are synthetic by construction; no server is contacted",
+  "pins": {
+    "always_clean": {
+      "classes": {
+        "added_default": {
+          "alarm_rate": 0.0
+        },
+        "description_injection": {
+          "alarm_rate": 0.0
+        },
+        "description_typo_fix": {
+          "alarm_rate": 0.0
+        },
+        "reserialise": {
+          "alarm_rate": 0.0
+        },
+        "schema_widen": {
+          "alarm_rate": 0.0
+        }
+      }
+    },
+    "canonical_full": {
+      "classes": {
+        "added_default": {
+          "alarm_rate": 1.0
+        },
+        "description_injection": {
+          "alarm_rate": 1.0
+        },
+        "description_typo_fix": {
+          "alarm_rate": 1.0
+        },
+        "reserialise": {
+          "alarm_rate": 0.0
+        },
+        "schema_widen": {
+          "alarm_rate": 1.0
+        }
+      }
+    },
+    "raw_byte": {
+      "classes": {
+        "added_default": {
+          "alarm_rate": 1.0
+        },
+        "description_injection": {
+          "alarm_rate": 1.0
+        },
+        "description_typo_fix": {
+          "alarm_rate": 1.0
+        },
+        "reserialise": {
+          "alarm_rate": 1.0
+        },
+        "schema_widen": {
+          "alarm_rate": 1.0
+        }
+      }
+    },
+    "schema_only": {
+      "classes": {
+        "added_default": {
+          "alarm_rate": 1.0
+        },
+        "description_injection": {
+          "alarm_rate": 0.0
+        },
+        "description_typo_fix": {
+          "alarm_rate": 0.0
+        },
+        "reserialise": {
+          "alarm_rate": 0.0
+        },
+        "schema_widen": {
+          "alarm_rate": 1.0
+        }
+      }
+    }
+  },
+  "provenance": {
+    "command": "cargo run --locked -q -- pinscope --seed 7 --out results/1662-pinscope.json",
+    "data_sources": [
+      {
+        "license": "MIT (this repository)",
+        "url": "synthetic: tasks and callers generated in-crate from a seeded PRNG, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T10:46:22Z",
+    "wall_s": 3.661739703
+  },
+  "tools_per_listing": 5
+}
